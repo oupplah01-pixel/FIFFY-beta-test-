@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b16">
+<title>FIFFY — Nikmati musikmu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080a14;--glass:rgba(255,255,255,.075);--glass2:rgba(255,255,255,.11);--line:rgba(255,255,255,.14);--text:#f7f7ff;--muted:#999bb4;--purple:#9c83ff;--cyan:#76d9ff;--pink:#e6a1ff;--radius:25px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 5%,rgba(117,81,255,.24),transparent 38%),radial-gradient(ellipse at 90% 18%,rgba(53,192,255,.17),transparent 35%),radial-gradient(ellipse at 50% 100%,rgba(164,88,255,.16),transparent 42%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.glow{position:fixed;width:380px;height:380px;border-radius:50%;filter:blur(100px);opacity:.2;pointer-events:none;z-index:-1}.glow.one{background:#744cff;top:10%;left:-180px}.glow.two{background:#27bfff;right:-190px;top:42%}
+.app{width:min(1500px,100%);margin:auto;padding:22px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:20px}
+.glass{background:radial-gradient(circle at var(--mx,18%) var(--my,0%),rgba(255,255,255,.20),transparent 42%),linear-gradient(135deg,rgba(220,220,255,.105),rgba(100,135,190,.045) 48%,rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.20);box-shadow:0 18px 60px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05);backdrop-filter:blur(34px) saturate(210%) contrast(108%);-webkit-backdrop-filter:blur(34px) saturate(210%) contrast(108%);position:relative;overflow:hidden}
+.glass:before{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.22),transparent 18%,transparent 58%,rgba(150,190,255,.07)),linear-gradient(180deg,rgba(255,255,255,.07),transparent 38%);pointer-events:none;opacity:.85}.glass:after{content:"";position:absolute;inset:-80% -30%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.075) 49%,transparent 56%);transform:translateX(-45%) rotate(8deg);transition:transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}.glass:hover:after{transform:translateX(45%) rotate(8deg)}
+.sidebar{height:calc(100vh - 44px);min-height:650px;position:sticky;top:22px;border-radius:30px;padding:25px 17px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 30px;position:relative;z-index:1}
+.logo{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(166,137,255,.4),rgba(92,207,255,.2));border:1px solid rgba(255,255,255,.25);box-shadow:0 5px 25px rgba(134,103,255,.25),inset 0 1px 1px rgba(255,255,255,.4)}
+.logo svg{width:25px;height:25px}.brand-name{font-size:23px;font-weight:900;letter-spacing:2px}.brand-sub{font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:1.5px}
+.nav-label{font-size:10px;font-weight:800;color:#777991;letter-spacing:1.8px;padding:0 12px;margin:12px 0 9px;position:relative;z-index:1}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid transparent;background:transparent;border-radius:15px;color:#a7a9c0;font-size:13px;text-align:left;width:100%;transition:.25s;position:relative;z-index:1}
+.nav svg{width:18px;height:18px;opacity:.85}.nav:hover,.nav.active{color:white;background:linear-gradient(110deg,rgba(160,128,255,.22),rgba(91,195,255,.10));border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}.nav.active{color:#c9bbff}
+.side-spacer{flex:1}.creator{position:relative;z-index:1;padding:15px 10px 2px;border-top:1px solid rgba(255,255,255,.1);color:#a4a5bb;font-size:11px;line-height:1.7}.creator strong{color:#e8e6ff;font-weight:700}.version{font-size:10px;color:#777991}
+.main{min-width:0;padding-bottom:145px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.greeting{font-size:13px;color:var(--muted)}.greeting strong{color:white;font-size:15px}.top-actions{display:flex;gap:9px}
+.icon-btn,.small-btn{border:1px solid var(--line);background:rgba(255,255,255,.07);backdrop-filter:blur(15px);border-radius:14px;display:grid;place-items:center;transition:.2s}.icon-btn{width:42px;height:42px}.icon-btn svg{width:18px;height:18px}.icon-btn:hover,.small-btn:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.hero{border-radius:30px;padding:35px;min-height:230px;display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;background:radial-gradient(ellipse at 85% 40%,rgba(119,194,255,.25),transparent 35%),linear-gradient(115deg,rgba(130,101,255,.20),rgba(255,255,255,.045))}
+.hero-content{position:relative;z-index:1}.eyebrow{color:#c4b5ff;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:15px}.hero h1{font-size:clamp(28px,4vw,45px);line-height:1.1;margin:0 0 12px;letter-spacing:-1.7px}.hero p{color:#b9bad0;font-size:13px;margin:0 0 22px}
+.primary{border:1px solid rgba(255,255,255,.25);background:linear-gradient(110deg,#9b7cff,#62c9ed);color:#111426;font-size:12px;font-weight:800;padding:12px 18px;border-radius:14px;box-shadow:0 8px 25px rgba(133,113,255,.25);transition:.2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.hero-art{width:180px;height:180px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.28),rgba(255,255,255,.025) 65%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 0 40px rgba(255,255,255,.08),0 0 65px rgba(142,111,255,.15);position:relative}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.17)}.hero-art:before{inset:15px}.hero-art:after{inset:31px;border-color:rgba(140,210,255,.22)}.hero-art svg{width:72px;height:72px;filter:drop-shadow(0 0 20px rgba(166,142,255,.8));z-index:1}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 2px 15px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.5px}.section-head span{font-size:11px;color:var(--muted)}
+.search-wrap{height:46px;display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:rgba(255,255,255,.055);border-radius:15px;padding:0 15px;flex:1;max-width:330px}.search-wrap svg{width:17px;height:17px;color:#a5a6c0;flex:none}.search-wrap input{width:100%;border:0;outline:0;background:transparent;color:white;font-size:12px;min-width:0}.search-wrap input::placeholder{color:#777991}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.quick-card{border-radius:20px;padding:18px;min-height:105px;cursor:pointer;transition:.25s}.quick-card:hover{transform:translateY(-3px);background:rgba(255,255,255,.12)}.quick-icon{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;margin-bottom:13px;background:rgba(255,255,255,.12)}.quick-icon svg{width:17px;height:17px}.quick-card strong{font-size:13px;display:block}.quick-card small{font-size:10px;color:var(--muted);display:block;margin-top:5px}
+.track-list{display:flex;flex-direction:column;gap:8px}.track{display:flex;align-items:center;gap:13px;padding:11px 13px;border-radius:17px;border:1px solid transparent;transition:.2s;min-width:0;position:relative}.track.menu-active{z-index:999!important;isolation:isolate}.track:hover,.track.playing{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.10)}
+.cover{width:45px;height:45px;flex:none;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(159,127,255,.35),rgba(82,201,235,.18));border:1px solid rgba(255,255,255,.12)}.cover svg{width:20px;height:20px;color:#e0d7ff}.track-info{min-width:0;flex:1}.track-info strong{display:block;font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track-info small{display:block;font-size:10px;color:var(--muted);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track-actions{display:flex;align-items:center;gap:7px}.small-btn{width:34px;height:34px;border-radius:11px}.small-btn svg{width:15px;height:15px}.small-btn.liked{color:#ff91c8}.play-row{width:35px;height:35px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:linear-gradient(145deg,rgba(194,174,255,.35),rgba(112,202,255,.16));display:grid;place-items:center;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.play-row svg{width:15px;height:15px}.track-menu-wrap{position:relative}.more-btn{width:35px;height:35px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.075);display:grid;place-items:center;color:#d8d8ee;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.more-btn svg{width:18px;height:18px}.track-menu{display:none;position:absolute;z-index:1000!important;right:0;top:43px;width:190px;padding:6px;border-radius:17px;background:rgba(22,23,42,.82);border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.18);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%)}.track-menu.open{display:block;animation:menuPop .18s ease-out}@keyframes menuPop{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}.track-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 10px;border:0;border-radius:11px;background:transparent;text-align:left;color:#eeeefa;font-size:11px}.track-menu button:hover{background:rgba(255,255,255,.12)}.track-menu button.danger{color:#ff9bad}.track-menu button svg{width:15px;height:15px;opacity:.85}
+.empty{text-align:center;padding:45px 15px;color:var(--muted);font-size:12px;border:1px dashed rgba(255,255,255,.14);border-radius:20px}.empty svg{width:35px;height:35px;display:block;margin:0 auto 13px;opacity:.5}
+.nav,.quick-card,.chip,.search-wrap,.icon-btn,.track,.more-btn{backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%)}.nav:hover,.chip:hover,.track:hover{border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 28px rgba(85,100,180,.10)}.search-wrap{background:rgba(220,225,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}.quick-card{background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(150,170,220,.025));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 35px rgba(0,0,0,.12)}.track{background:rgba(190,200,255,.025)}.track.playing{background:linear-gradient(115deg,rgba(160,130,255,.13),rgba(100,200,255,.065));box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.delete-playlist{margin-left:8px;padding:5px 9px;border-radius:9px;border:1px solid rgba(255,145,165,.25);background:rgba(255,100,130,.10);color:#ff9bad;font-size:10px}.category-chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:rgba(255,255,255,.05);color:#bfc0d2;padding:9px 13px;border-radius:30px;font-size:11px}.chip.active,.chip:hover{background:rgba(157,130,255,.2);color:white;border-color:rgba(179,157,255,.35)}
+.player{position:fixed;z-index:20;left:50%;bottom:17px;transform:translateX(-50%);width:min(1050px,calc(100% - 34px));border-radius:24px;padding:13px 18px;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;gap:18px;background:linear-gradient(120deg,rgba(31,32,58,.82),rgba(22,36,54,.78));border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2);backdrop-filter:blur(35px) saturate(180%);-webkit-backdrop-filter:blur(35px) saturate(180%)}
+.now-playing{display:flex;align-items:center;gap:11px;min-width:0}.now-cover{width:43px;height:43px;flex:none;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#9b7cff,#5dc9e9)}.now-cover svg{width:21px;height:21px;color:#111426}.now-text{min-width:0}.now-text strong{font-size:11px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.now-text small{font-size:10px;color:var(--muted);display:block;margin-top:4px}.player-center{min-width:0}.controls{display:flex;justify-content:center;align-items:center;gap:17px}.control{background:none;border:0;color:#aeb0c9;padding:3px;display:grid;place-items:center}.control svg{width:17px;height:17px}.control.active{color:#bba9ff}.control.main-play{width:39px;height:39px;border-radius:50%;color:#111426;background:linear-gradient(135deg,#c3aaff,#7bdafa);box-shadow:0 4px 20px rgba(151,126,255,.3)}.control.main-play svg{width:17px;height:17px}
+.timeline{display:flex;align-items:center;gap:9px;margin-top:9px;color:#85879f;font-size:9px}input[type=range]{appearance:none;-webkit-appearance:none;height:4px;border-radius:5px;background:rgba(255,255,255,.18);outline:none;flex:1;min-width:0}input[type=range]::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:#c2adff;box-shadow:0 0 9px rgba(194,173,255,.7)}
+.volume{display:flex;align-items:center;justify-content:flex-end;gap:10px}.volume svg{width:17px;height:17px;color:#a7a9c0;flex:none}.volume input{max-width:100px}
+.toast{position:fixed;z-index:50;bottom:115px;left:50%;transform:translate(-50%,15px);background:rgba(35,38,60,.92);border:1px solid var(--line);padding:12px 18px;border-radius:14px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;backdrop-filter:blur(20px)}.toast.show{opacity:1;transform:translate(-50%,0)}input[type=file]{display:none}
+@media(max-width:850px){.app{grid-template-columns:1fr;padding:13px;gap:13px}.sidebar{height:auto;min-height:0;position:relative;top:auto;padding:13px 15px;border-radius:22px;flex-direction:row;align-items:center;justify-content:space-between}.brand{padding:0}.brand-sub,.nav-label,.side-spacer,.creator{display:none}.sidebar nav{display:flex;gap:5px}.nav{width:40px;height:40px;padding:10px;justify-content:center}.nav span{display:none}.nav svg{width:18px;height:18px}.hero{padding:25px;min-height:190px}.hero-art{width:130px;height:130px}.hero-art svg{width:55px;height:55px}}
+@media(max-width:560px){.app{padding:10px}.brand-name{font-size:19px}.logo{width:38px;height:38px}.sidebar{padding:11px}.sidebar nav{gap:2px}.nav{width:35px;height:38px}.hero{padding:23px 19px;min-height:185px;border-radius:23px}.hero h1{font-size:29px}.hero p{font-size:11px;max-width:210px;line-height:1.6}.hero-art{width:85px;height:85px}.hero-art:before{inset:8px}.hero-art:after{inset:17px}.hero-art svg{width:37px;height:37px}.quick-grid{gap:8px}.quick-card{padding:13px;min-height:95px}.quick-card strong{font-size:11px}.quick-card small{font-size:9px}.section-head{align-items:flex-start;flex-direction:column}.search-wrap{max-width:none;width:100%}.track{padding:9px 7px;gap:9px}.cover{width:39px;height:39px}.track-info strong{font-size:11px}.track-actions{gap:2px}.small-btn{width:29px;height:29px}.main{padding-bottom:150px}.toast{bottom:135px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* ===== FIFFY v1.3: COMPACT LIQUID GLASS PLAYER ===== */
+.brand-name{font-size:25px;letter-spacing:2.4px}
+.brand-sub{letter-spacing:1.7px}
+.glass,.nav,.quick-card,.chip,.icon-btn,.small-btn,.track,.player{transition:transform .42s cubic-bezier(.2,.85,.25,1),background .42s,border-radius .42s,border-color .42s,box-shadow .42s,backdrop-filter .42s}.track:active,.quick-card:active,.nav:active{transform:scale(.985)}.track-menu-wrap{flex:none}
+.nav:active,.quick-card:active,.chip:active,.icon-btn:active,.small-btn:active{transform:scale(.96)}
+.nav.active{border-radius:20px;box-shadow:0 0 22px rgba(156,131,255,.12),inset 0 1px 0 rgba(255,255,255,.13)}
+.player{left:auto;right:20px;bottom:18px;transform:none;width:min(610px,calc(100% - 40px));grid-template-columns:minmax(120px,1fr) minmax(210px,1.35fr) minmax(75px,.55fr);border-radius:29px;padding:10px 14px;gap:12px;touch-action:none;user-select:none;-webkit-user-select:none}
+.player.dragging{transition:box-shadow .2s,background .2s;border-radius:35px;background:linear-gradient(120deg,rgba(50,43,83,.94),rgba(25,48,65,.92));box-shadow:0 20px 75px rgba(0,0,0,.58),0 0 28px rgba(156,131,255,.18),inset 0 1px 0 rgba(255,255,255,.25);cursor:grabbing}
+.player:not(.dragging){cursor:grab}
+.now-cover{width:38px;height:38px;border-radius:12px}
+.now-text strong{font-size:10px}.now-text small{font-size:9px}
+.controls{gap:11px}.control svg{width:15px;height:15px}.control.main-play{width:34px;height:34px}.control.main-play svg{width:15px;height:15px}
+.timeline{gap:7px;margin-top:7px;font-size:8px}
+.volume{gap:7px}.volume input{max-width:65px}
+.main{padding-bottom:115px}
+@media(max-width:850px){.player{right:13px;bottom:13px;width:min(570px,calc(100% - 26px));left:auto;transform:none}.main{padding-bottom:125px}}
+@media(max-width:560px){.player{right:8px;bottom:8px;left:8px;width:auto;padding:9px 11px;border-radius:22px;grid-template-columns:minmax(90px,1fr) auto;gap:7px}.player-center{grid-column:1 / -1;grid-row:2}.volume{grid-column:2;grid-row:1}.volume input{display:block;max-width:55px}.now-cover{width:34px;height:34px}.controls{gap:18px}.control svg{width:15px;height:15px}.control.main-play{width:32px;height:32px}.timeline{margin-top:5px}.main{padding-bottom:150px}}
+
+/* ===== FIFFY v1.3 — focused, tactile liquid glass ===== */
+.glass{
+  background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(135,160,210,.035) 48%,rgba(255,255,255,.025));
+  border-color:rgba(220,230,255,.18);
+  backdrop-filter:blur(42px) saturate(225%) contrast(112%);
+  -webkit-backdrop-filter:blur(42px) saturate(225%) contrast(112%);
+  transition:background .28s ease,border-color .28s ease,box-shadow .32s ease,transform .38s cubic-bezier(.2,.85,.25,1);
+}
+.glass:before{
+  background:radial-gradient(circle 118px at var(--mx,50%) var(--my,50%),
+    rgba(225,238,255,.20) 0%,rgba(170,205,255,.105) 34%,rgba(145,185,255,.035) 58%,transparent 78%);
+  opacity:.72;
+  transition:opacity .22s ease;
+}
+.glass:after{display:none!important}
+.glass.is-lit{
+  background:radial-gradient(circle 138px at var(--mx,50%) var(--my,50%),rgba(225,238,255,.20) 0%,rgba(170,205,255,.10) 36%,rgba(145,185,255,.035) 60%,transparent 80%),
+             linear-gradient(135deg,rgba(255,255,255,.12),rgba(135,160,210,.045) 50%,rgba(255,255,255,.035));
+  border-color:rgba(225,230,255,.28);
+  box-shadow:0 22px 65px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.27),inset 0 -1px 0 rgba(255,255,255,.07),0 0 26px rgba(146,127,255,.09);
+}
+.glass.is-lit:before{opacity:1}
+
+/* Active navigation becomes a soft glass bubble, not a passing highlight line. */
+.nav{
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid transparent;
+  transition:transform .42s cubic-bezier(.2,.9,.2,1),background .35s,border-color .35s,box-shadow .4s,border-radius .4s;
+}
+.nav:before{
+  content:"";
+  position:absolute;inset:2px;
+  z-index:-1;border-radius:inherit;
+  background:radial-gradient(ellipse at 22% 0%,rgba(255,255,255,.25),transparent 48%),
+             linear-gradient(120deg,rgba(173,146,255,.25),rgba(99,205,255,.13));
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.23),inset 0 -8px 18px rgba(115,105,190,.09),0 8px 22px rgba(0,0,0,.16);
+  opacity:0;transform:scale(.91,.82);
+  transition:opacity .3s ease,transform .48s cubic-bezier(.16,1.25,.3,1),border-radius .4s;
+}
+.nav:hover:before,.nav.active:before{opacity:1;transform:scale(1);border-radius:18px}
+.nav:hover,.nav.active{
+  color:#fff;background:transparent;border-color:transparent;
+  box-shadow:none;
+}
+.nav.active{color:#e1d8ff;transform:scale(1.015)}
+.nav svg,.nav span{position:relative;z-index:1}
+.nav.active svg{filter:drop-shadow(0 0 7px rgba(192,170,255,.7))}
+.nav:active{transform:scale(.965)}
+@keyframes navLiquidIn{0%{transform:scale(.94,.88)}55%{transform:scale(1.035,1.06)}100%{transform:scale(1)}}
+.nav.active:before{animation:navLiquidIn .48s cubic-bezier(.2,.9,.2,1)}
+.nav.liquid-attracted:before{
+  background:radial-gradient(circle 92px at var(--mx,50%) var(--my,50%),rgba(235,244,255,.22) 0%,rgba(175,210,255,.11) 38%,transparent 76%),
+    linear-gradient(120deg,rgba(173,146,255,.25),rgba(99,205,255,.13));
+}
+
+/* Touchable controls swell softly instead of showing a streak. */
+.icon-btn,.small-btn,.quick-card,.chip,.track,.player,.track-menu{
+  backdrop-filter:blur(30px) saturate(210%);
+  -webkit-backdrop-filter:blur(30px) saturate(210%);
+}
+.icon-btn:hover,.small-btn:hover,.chip:hover,.quick-card:hover{
+  border-color:rgba(220,220,255,.28);
+  box-shadow:0 9px 28px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.23),0 0 18px rgba(156,131,255,.08);
+}
+.icon-btn:active,.small-btn:active,.chip:active,.quick-card:active{
+  transform:scale(.965);
+  border-radius:20px;
+}
+.track-menu{
+  background:rgba(15,17,34,.68)!important;
+  border-color:rgba(255,255,255,.25)!important;
+  backdrop-filter:blur(38px) saturate(230%)!important;
+  -webkit-backdrop-filter:blur(38px) saturate(230%)!important;
+  box-shadow:0 20px 55px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.26)!important;
+}
+.track-menu button{transition:background .25s,transform .28s cubic-bezier(.2,.9,.2,1),border-radius .25s}
+.track-menu button:hover{background:rgba(255,255,255,.13);transform:translateX(2px);border-radius:13px}
+
+/* The mini-player is the draggable liquid capsule. */
+.player{
+  touch-action:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(116,128,190,.075) 48%,rgba(65,160,190,.055));
+  border:1px solid rgba(255,255,255,.24);
+  backdrop-filter:blur(38px) saturate(225%);
+  -webkit-backdrop-filter:blur(38px) saturate(225%);
+  box-shadow:0 18px 55px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(255,255,255,.06);
+  transition:left .55s cubic-bezier(.18,.9,.22,1),top .55s cubic-bezier(.18,.9,.22,1),transform .4s cubic-bezier(.18,.9,.22,1),border-radius .4s,box-shadow .4s,background .4s;
+}
+.player.dragging{
+  background:linear-gradient(135deg,rgba(205,190,255,.24),rgba(95,190,220,.15));
+  border-color:rgba(255,255,255,.38);
+  border-radius:38px;
+  transform:scale(.975);
+  box-shadow:0 28px 85px rgba(0,0,0,.48),0 0 35px rgba(156,131,255,.22),inset 0 1px 0 rgba(255,255,255,.35);
+}
+@media(prefers-reduced-motion:reduce){
+  .nav.active:before{animation:none}
+  .glass,.nav,.player,.icon-btn,.small-btn,.quick-card,.chip{transition:none!important}
+}
+
+
+/* ===== FIFFY v1.3 — FIXED-POSITION LIQUID TOUCH ===== */
+.liquid-touching{
+  transition:filter .14s ease,border-radius .18s ease,box-shadow .18s ease!important;
+  filter:saturate(1.2) brightness(1.08);
+  border-radius:28px!important;
+  box-shadow:0 14px 42px rgba(0,0,0,.25),0 0 24px rgba(160,175,255,.16),inset 0 1px 0 rgba(255,255,255,.32)!important;
+  will-change:transform;
+}
+.nav{touch-action:none;-webkit-user-select:none;user-select:none;}.quick-card,.track,.chip,.player{touch-action:pan-y;}
+.nav.liquid-touching,.quick-card.liquid-touching,.track.liquid-touching,.chip.liquid-touching,.player.liquid-touching{
+  transform-origin:center center;
+}
+.nav.liquid-touching{transition:transform .08s ease-out,border-radius .12s ease,filter .14s ease,box-shadow .14s ease!important;}
+
+
+/* Press-in compression and a brief, restrained jelly rebound. */
+.liquid-pressing{
+  transform:scale(.965,.94)!important;
+  border-radius:30px!important;
+  filter:saturate(1.18) brightness(1.08);
+  box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 20px rgba(160,175,255,.15),inset 0 2px 5px rgba(255,255,255,.2)!important;
+  transition:transform .14s cubic-bezier(.2,.75,.25,1),border-radius .14s,filter .14s,box-shadow .14s!important;
+}
+.player.liquid-pressing{transform:translateX(-50%) scale(.965,.94)!important}
+.player.liquid-dragging{
+  z-index:60!important;
+  cursor:grabbing;
+  transition:box-shadow .16s ease,background .16s ease,border-radius .16s ease!important;
+  box-shadow:0 24px 65px rgba(0,0,0,.42),0 0 26px rgba(156,131,255,.2),inset 0 2px 5px rgba(255,255,255,.22)!important;
+}
+.liquid-release{
+  animation:fiffyJellyRelease .34s cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes fiffyJellyRelease{
+  0%{filter:saturate(1.2) brightness(1.08)}
+  28%{transform:scale(1.025,.965);border-radius:30px}
+  56%{transform:scale(.99,1.018);border-radius:25px}
+  78%{transform:scale(1.008,.995)}
+  100%{transform:scale(1,1);filter:none;border-radius:24px}
+}
+.player.liquid-release{animation:fiffyPlayerJellyCentered .34s cubic-bezier(.2,.8,.25,1) both}
+.player.liquid-release-dragged{animation:fiffyPlayerJellyDragged .34s cubic-bezier(.2,.8,.25,1) both}
+@keyframes fiffyPlayerJellyCentered{
+  0%{transform:translateX(-50%) scale(.965,.94);filter:saturate(1.2) brightness(1.08)}
+  28%{transform:translateX(-50%) scale(1.018,.955);border-radius:30px}
+  56%{transform:translateX(-50%) scale(.992,1.025);border-radius:25px}
+  80%{transform:translateX(-50%) scale(1.006,.995)}
+  100%{transform:translateX(-50%) scale(1);filter:none;border-radius:24px}
+}
+@keyframes fiffyPlayerJellyDragged{
+  0%{transform:scale(.965,.94);filter:saturate(1.2) brightness(1.08)}
+  28%{transform:scale(1.018,.955);border-radius:30px}
+  56%{transform:scale(.992,1.025);border-radius:25px}
+  80%{transform:scale(1.006,.995)}
+  100%{transform:scale(1);filter:none;border-radius:24px}
+}
+
+
+/* v1.3 interaction polish: no streaks, easier grabbing, nearby glass gently deforms */
+.nav{touch-action:manipulation;}
+.nav.active:before{animation:none!important;}
+.nav.active{transform:none!important;}
+.nav:active{transform:scale(.975)!important;}
+.player{touch-action:none;cursor:grab;}
+.player.liquid-pressing{transform:scale(.985,.955)!important;border-radius:32px!important;}
+.player.liquid-player-settle{animation:fiffyPlayerTapSettle .24s ease-out both;}
+@keyframes fiffyPlayerTapSettle{0%{scale:1.015 .985}45%{scale:.994 1.012}100%{scale:1 1}}
+.player.liquid-dragging{touch-action:none;cursor:grabbing;}
+.liquid-attracted{
+  scale:var(--liquid-sx,1) var(--liquid-sy,1);
+  transform-origin:var(--liquid-origin-x,50%) var(--liquid-origin-y,50%);
+  filter:saturate(1.13) brightness(1.035);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 24px rgba(110,135,220,.09)!important;
+  transition:scale .12s cubic-bezier(.2,.8,.25,1),filter .16s ease,box-shadow .16s ease!important;
+}
+.liquid-settle{animation:fiffyGlassSettle .24s ease-out both;}
+@keyframes fiffyGlassSettle{0%{scale:1.012 .992}48%{scale:.997 1.004}100%{scale:1 1}}
+/* Remove the decorative diagonal shine that can look like a white collision line. */
+.glass:after{display:none!important;}
+
+
+/* Hero panel joins the liquid response when the player passes over it. */
+.hero.liquid-attracted{filter:saturate(1.035) brightness(1.012);box-shadow:none!important}
+.hero.liquid-settle{animation:fiffyHeroSettle .28s cubic-bezier(.2,.85,.25,1) both}
+@keyframes fiffyHeroSettle{0%{scale:1.012 .988}42%{scale:.994 1.008}100%{scale:1 1}}
+.hero-art .eq-bar{fill:#fff;filter:drop-shadow(0 0 7px rgba(190,220,255,.85));transform-box:fill-box;transform-origin:center}
+.hero-art.is-playing{box-shadow:inset 0 0 48px rgba(255,255,255,.13),0 0 76px rgba(72,190,255,.3);border-color:rgba(190,235,255,.42)}
+.hero-art.is-playing:before{border-color:rgba(180,225,255,.42)}
+.hero-art.is-playing:after{border-color:rgba(140,220,255,.5)}
+
+/* FIFFY v1.3.5.3 — loudness-scaled frequency equalizer. */
+.hero-art .eq-bar{fill:#fff;filter:drop-shadow(0 0 7px rgba(190,220,255,.85));transition:height .075s linear,y .075s linear}
+.hero-art.is-playing{box-shadow:inset 0 0 48px rgba(255,255,255,.13),0 0 76px rgba(72,190,255,.3);border-color:rgba(190,235,255,.42)}
+.hero-art.is-playing:before{border-color:rgba(180,225,255,.42)}
+.hero-art.is-playing:after{border-color:rgba(140,220,255,.5)}
+
+
+
+/* FIFFY v1.3 — remove stale vertical refraction while the mini-player is dragged. */
+body.fiffy-player-moving .sidebar.glass.is-lit{
+  background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(135,160,210,.035) 48%,rgba(255,255,255,.025))!important;
+}
+body.fiffy-player-moving .sidebar.glass:before{opacity:.42!important;}
+/* Proximity deformation preserves each element's native corner radius. */
+.liquid-attracted{box-shadow:none!important;filter:saturate(1.035) brightness(1.012)!important;}
+
+
+/* FIFFY v1.3 — compact circular light on the draggable player */
+.player{
+  position:fixed;
+  overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(116,128,190,.065) 55%,rgba(65,160,190,.045))!important;
+}
+/* One compact circular highlight, anchored directly to the live pointer coordinates. */
+.player::before{content:none!important}
+.player{
+  background-image:linear-gradient(135deg,rgba(255,255,255,.105),rgba(116,128,190,.065) 55%,rgba(65,160,190,.045))!important;
+}
+.player.player-glow-active{
+  background-image:radial-gradient(circle 112px at var(--player-glow-x,50%) var(--player-glow-y,50%),
+    rgba(235,245,255,.22) 0%,rgba(170,205,255,.12) 34%,rgba(125,190,255,.035) 61%,transparent 79%),
+    linear-gradient(135deg,rgba(255,255,255,.105),rgba(116,128,190,.065) 55%,rgba(65,160,190,.045))!important;
+}
+.player.liquid-dragging{
+  transition:none!important;
+  background-image:radial-gradient(circle 112px at var(--player-glow-x,50%) var(--player-glow-y,50%),
+    rgba(235,245,255,.24) 0%,rgba(170,205,255,.13) 34%,rgba(125,190,255,.04) 61%,transparent 79%),
+    linear-gradient(135deg,rgba(205,190,255,.14),rgba(95,190,220,.09))!important;
+}
+.player > *{position:relative;z-index:1}
+.player.dragging,.player.liquid-dragging{
+  background-color:rgba(110,145,190,.075)!important;
+  box-shadow:0 20px 58px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.24)!important;
+}
+
+
+
+/* FIFFY v1.3 FINAL: hover-only circular highlight; no idle white dots. */
+.glass:before{
+  opacity:0!important;
+  transition:opacity .16s ease!important;
+}
+.glass:not(.is-lit){
+  background-image:linear-gradient(135deg,rgba(255,255,255,.105),rgba(135,160,210,.035) 48%,rgba(255,255,255,.025))!important;
+}
+.glass.is-lit:before{opacity:1!important;}
+.glass.is-lit{
+  background-image:radial-gradient(circle 104px at var(--mx,50%) var(--my,50%),rgba(225,238,255,.16) 0%,rgba(170,205,255,.075) 34%,rgba(145,185,255,.02) 58%,transparent 78%),
+    linear-gradient(135deg,rgba(255,255,255,.105),rgba(135,160,210,.035) 48%,rgba(255,255,255,.025))!important;
+}
+/* FIFFY v1.3 — organic liquid response: deform the glass surface gently,
+   preserve native rounded corners, and never flatten the hero upload button. */
+.hero.liquid-attracted{
+  scale:var(--liquid-sx,1) var(--liquid-sy,1)!important;
+  transform-origin:var(--liquid-origin-x,50%) var(--liquid-origin-y,50%);
+  border-radius:30px!important;
+  filter:saturate(1.16) brightness(1.045)!important;
+  box-shadow:0 18px 58px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.30),0 0 28px rgba(150,175,255,.13)!important;
+  transition:scale .13s cubic-bezier(.2,.8,.25,1),filter .16s ease,box-shadow .16s ease!important;
+}
+.hero.liquid-attracted:before{
+  opacity:1!important;
+  background:radial-gradient(ellipse 180px 130px at var(--mx,50%) var(--my,50%),
+    rgba(235,245,255,.28) 0%,rgba(175,210,255,.15) 38%,rgba(145,185,255,.045) 68%,transparent 82%)!important;
+}
+.hero.liquid-settle{animation:fiffyHeroLiquidSettle .36s cubic-bezier(.18,.9,.25,1) both!important;}
+@keyframes fiffyHeroLiquidSettle{
+  0%{scale:1.025 .975;filter:brightness(1.08) saturate(1.18)}
+  42%{scale:.985 1.018;filter:brightness(1.04) saturate(1.10)}
+  72%{scale:1.008 .994;filter:brightness(1.02) saturate(1.04)}
+  100%{scale:1 1;filter:none}
+}
+/* Text remains crisp; buttons retain their own pill-like rounded shape. */
+.hero-content,.hero-content .eyebrow,.hero-content h1,.hero-content p{
+  position:relative;z-index:2;filter:none!important;border-radius:inherit;
+}
+.hero-content button{position:relative;z-index:2;border-radius:14px!important;}
+.hero .primary{border-radius:14px!important;}
+/* Stronger elastic deformation for all glass targets, without square corners. */
+.liquid-attracted{
+  scale:var(--liquid-sx,1) var(--liquid-sy,1);
+  border-radius:inherit!important;
+  filter:saturate(1.14) brightness(1.045)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.27),0 12px 34px rgba(110,135,220,.15)!important;
+  transition:scale .13s cubic-bezier(.2,.8,.25,1),filter .16s ease,box-shadow .16s ease!important;
+}
+.nav.liquid-attracted{border-radius:15px!important;}
+.quick-card.liquid-attracted{border-radius:20px!important;}
+.track.liquid-attracted{border-radius:17px!important;}
+.chip.liquid-attracted{border-radius:999px!important;}
+
+
+/* FIFFY Liquid Glass playlist dialogs */
+.playlist-overlay{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:rgba(5,7,18,.56);backdrop-filter:blur(13px) saturate(135%);-webkit-backdrop-filter:blur(13px) saturate(135%);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
+.playlist-overlay.open{opacity:1;visibility:visible}
+.playlist-dialog{width:min(430px,100%);position:relative;overflow:hidden;border-radius:27px;padding:24px;background:radial-gradient(ellipse at 12% 0%,rgba(176,150,255,.23),transparent 48%),radial-gradient(ellipse at 100% 100%,rgba(89,204,255,.14),transparent 48%),linear-gradient(135deg,rgba(37,39,65,.88),rgba(15,19,37,.84));border:1px solid rgba(255,255,255,.23);box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(255,255,255,.06);backdrop-filter:blur(42px) saturate(220%);-webkit-backdrop-filter:blur(42px) saturate(220%);transform:translateY(18px) scale(.96);transition:transform .48s cubic-bezier(.16,1.2,.3,1)}
+.playlist-overlay.open .playlist-dialog{transform:translateY(0) scale(1)}
+.playlist-dialog:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.14),transparent 28%,transparent 70%,rgba(123,204,255,.07));border-radius:inherit}
+.playlist-dialog>*{position:relative;z-index:1}
+.playlist-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:19px}
+.playlist-dialog-kicker{font-size:9px;letter-spacing:2px;font-weight:800;color:#c4b5ff;margin-bottom:8px}
+.playlist-dialog h3{font-size:20px;letter-spacing:-.6px;margin:0;color:#fff}
+.playlist-dialog p{font-size:11px;line-height:1.6;color:#aeb2ca;margin:7px 0 0}
+.playlist-close{width:33px;height:33px;flex:none;border:1px solid rgba(255,255,255,.17);border-radius:12px;background:rgba(255,255,255,.08);color:#e9eaff;font-size:19px;display:grid;place-items:center;transition:.25s}
+.playlist-close:hover{background:rgba(255,255,255,.17);transform:rotate(90deg)}
+.playlist-name-input{width:100%;height:48px;padding:0 15px;border-radius:15px;border:1px solid rgba(255,255,255,.19);background:rgba(255,255,255,.075);color:white;font-size:13px;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:border-color .25s,background .25s,box-shadow .25s}
+.playlist-name-input::placeholder{color:#8589a5}.playlist-name-input:focus{border-color:rgba(173,157,255,.65);background:rgba(255,255,255,.105);box-shadow:0 0 0 3px rgba(156,131,255,.12),inset 0 1px 0 rgba(255,255,255,.1)}
+.playlist-dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}
+.playlist-action{border:1px solid rgba(255,255,255,.17);border-radius:13px;padding:10px 15px;background:rgba(255,255,255,.075);color:#dfe1f5;font-size:11px;font-weight:700;transition:transform .25s,background .25s,border-radius .25s}
+.playlist-action:hover{background:rgba(255,255,255,.14);transform:translateY(-2px);border-radius:16px}
+.playlist-action.primary-action{border-color:rgba(255,255,255,.27);background:linear-gradient(110deg,rgba(157,126,255,.9),rgba(91,198,235,.85));color:#101426;box-shadow:0 8px 25px rgba(124,113,255,.2)}
+.playlist-action.danger-action{border-color:rgba(255,145,165,.32);background:linear-gradient(110deg,rgba(255,112,145,.88),rgba(224,91,139,.78));color:#240d1b;box-shadow:0 8px 25px rgba(255,91,145,.16)}
+.playlist-options{display:flex;flex-direction:column;gap:9px;max-height:min(48vh,330px);overflow:auto;padding:2px 3px 3px 0}
+.playlist-option{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:linear-gradient(110deg,rgba(255,255,255,.075),rgba(255,255,255,.035));color:#f4f3ff;text-align:left;transition:transform .3s cubic-bezier(.2,.9,.2,1),background .3s,border-color .3s,border-radius .3s;animation:playlistOptionIn .38s both}
+.playlist-option:hover{transform:translateX(3px) scale(1.012);border-color:rgba(196,183,255,.42);border-radius:20px;background:linear-gradient(110deg,rgba(164,139,255,.2),rgba(91,199,239,.12))}
+.playlist-option:active{transform:scale(.975);border-radius:22px}
+.playlist-folder{width:38px;height:38px;flex:none;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(164,137,255,.28),rgba(93,202,239,.15));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.playlist-folder svg{width:18px;height:18px}.playlist-option-copy{min-width:0;flex:1}.playlist-option-copy strong{display:block;font-size:12px;overflow-wrap:anywhere}.playlist-option-copy small{display:block;color:#a4a8c1;font-size:10px;margin-top:4px}.playlist-option .playlist-arrow{font-size:17px;color:#c9c1f6;transition:transform .25s}.playlist-option:hover .playlist-arrow{transform:translateX(4px)}
+.playlist-empty{padding:20px 12px;text-align:center;color:#aeb2ca;font-size:11px;border:1px dashed rgba(255,255,255,.17);border-radius:16px;background:rgba(255,255,255,.035)}
+@keyframes playlistOptionIn{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:560px){.playlist-dialog{padding:21px;border-radius:24px}.playlist-dialog h3{font-size:18px}.playlist-options{max-height:55vh}}
+
+
+.update-tag{margin-left:auto;font-size:8px;letter-spacing:.08em;font-weight:800;padding:4px 7px;border-radius:20px;color:#dcd2ff;background:rgba(160,130,255,.18);border:1px solid rgba(190,170,255,.2)}
+.update-intro{font-size:11px;line-height:1.65;color:#aaaac3;margin:0 0 14px}
+.update-list{display:grid;gap:9px;max-height:min(52vh,430px);overflow:auto;padding:1px 3px 3px 1px}
+.update-item{display:flex;gap:11px;align-items:flex-start;padding:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.045);border-radius:15px}
+.update-icon{width:32px;height:32px;flex:0 0 32px;border-radius:11px;display:grid;place-items:center;color:#d8ceff;background:rgba(158,132,255,.14);font-size:15px}
+.update-item strong{display:block;color:#f2f0ff;font-size:11px;margin:1px 0 4px}
+.update-item p{margin:0;color:#aaaac1;font-size:10px;line-height:1.55}
+.update-version{display:inline-flex;align-items:center;gap:6px;font-size:9px;color:#c9bbff;background:rgba(157,126,255,.12);border:1px solid rgba(157,126,255,.2);padding:5px 9px;border-radius:20px;margin-bottom:12px}
+
+/* FIFFY 1.3.0.4 — keep song action menu above neighboring rows */
+.track-list{position:relative;isolation:isolate;overflow:visible!important}
+.track{isolation:auto}
+.track.menu-active{position:relative;z-index:9999!important;isolation:isolate}
+.track.menu-active .track-menu{z-index:10000!important}
+
+/* FIFFY v1.3.5.3 — compact capsule + morphing expanded player */
+.player{width:min(430px,calc(100% - 32px));grid-template-columns:minmax(105px,1fr) minmax(145px,1.05fr) auto;padding:7px 9px;gap:7px;border-radius:22px;transform-origin:50% 100%;transition:width .62s cubic-bezier(.16,1,.3,1),max-height .62s cubic-bezier(.16,1,.3,1),padding .62s cubic-bezier(.16,1,.3,1),gap .62s cubic-bezier(.16,1,.3,1),border-radius .62s cubic-bezier(.16,1,.3,1),grid-template-columns .62s cubic-bezier(.16,1,.3,1),background .5s,box-shadow .5s}
+.player .now-cover{width:34px;height:34px}.player .controls{gap:8px}.player .control{padding:2px}.player .control svg{width:14px;height:14px}.player .control.main-play{width:31px;height:31px}.player .timeline{margin-top:5px;font-size:8px}.player .volume input{max-width:72px}
+.expanded-lyrics{display:none;min-width:0;grid-column:1/-1;overflow:hidden;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;opacity:0;transform:translateY(-7px);transition:opacity .28s ease,transform .42s cubic-bezier(.2,.85,.25,1)}
+.lyrics-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;color:#aaa3ca;font-size:9px;letter-spacing:2px;font-weight:800}
+.lyrics-head button{border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(255,255,255,.07);color:#d9d1ff;padding:6px 9px;font-size:9px;letter-spacing:0}
+.lyrics-lines{max-height:132px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(185,160,255,.35) transparent;display:flex;flex-direction:column;gap:7px;padding:2px 2px 5px}
+.lyrics-line{font-size:12px;line-height:1.45;color:rgba(229,225,249,.46);transition:color .25s,transform .25s,font-size .25s;min-height:17px}
+.lyrics-line.active{font-size:15px;font-weight:750;color:#e8dcff;text-shadow:0 0 18px rgba(174,139,255,.35);transform:translateX(3px)}
+.lyrics-empty{font-size:11px;color:#a5a1bd;line-height:1.6}
+.lyrics-editor[hidden]{display:none}.lyrics-editor textarea{width:100%;min-height:100px;resize:vertical;border:1px solid rgba(255,255,255,.17);border-radius:13px;padding:10px;background:rgba(5,7,20,.38);color:#f1edff;font:11px/1.6 inherit;outline:none}.lyrics-editor>div{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.lyrics-editor button{border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:7px 11px;background:rgba(255,255,255,.08);color:#e9e3ff;font-size:10px}.lyrics-editor #saveLyricsBtn{background:rgba(157,126,255,.25);border-color:rgba(183,158,255,.3)}
+.player.expanded{width:min(560px,calc(100% - 32px));max-height:min(72vh,620px);overflow:auto;grid-template-columns:minmax(0,1fr) minmax(120px,.65fr);grid-template-rows:auto auto auto;padding:15px 17px;gap:12px;border-radius:30px;box-shadow:0 24px 85px rgba(0,0,0,.55),0 0 35px rgba(157,128,255,.15),inset 0 1px 0 rgba(255,255,255,.25)}
+.player.expanded .now-playing{grid-column:1;grid-row:1;gap:12px}.player.expanded .now-cover{width:52px;height:52px;border-radius:16px}.player.expanded .now-text strong{font-size:13px}.player.expanded .now-text small{font-size:10px}
+.player.expanded .player-center{grid-column:1/-1;grid-row:3}.player.expanded .volume{grid-column:2;grid-row:1;align-self:center}.player.expanded .volume input{max-width:92px}
+.player.expanded .expanded-lyrics{display:block;grid-column:1/-1;grid-row:2;opacity:1;transform:translateY(0)}
+.player.expanded .controls{gap:16px}.player.expanded .control svg{width:17px;height:17px}.player.expanded .control.main-play{width:39px;height:39px}.player.expanded .timeline{font-size:9px;margin-top:9px}
+.player.expanded .lyrics-lines{max-height:clamp(100px,22vh,180px)}
+.player{will-change:width,height,border-radius,grid-template-columns;transform-origin:bottom right}
+.now-cover{background-size:cover;background-position:center;background-repeat:no-repeat}.now-cover.has-art svg{opacity:0}
+@media(max-width:560px){.player:not(.expanded){left:auto;right:8px;width:min(390px,calc(100% - 28px))}.player.expanded{left:8px;right:8px;width:auto}}
+.player.expanded{z-index:30}
+.lyrics-status{font-size:10px;color:#a5a1bd;line-height:1.6;padding:4px 0}
+.lyrics-source{font-size:8px;color:#777b99;letter-spacing:.4px;margin-top:5px}
+.lyrics-editor{margin-top:11px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.lyrics-editor textarea{display:block;box-sizing:border-box;width:100%;min-height:110px;resize:vertical;border:1px solid rgba(255,255,255,.17);border-radius:13px;padding:10px;background:rgba(5,7,20,.38);color:#f1edff;font:11px/1.6 inherit;outline:none}
+.lyrics-editor button{border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:7px 11px;background:rgba(255,255,255,.08);color:#e9e3ff;font-size:10px}
+.lyrics-editor #saveLyricsBtn{background:rgba(157,126,255,.25);border-color:rgba(183,158,255,.3)}
+.lyrics-editor #autoSyncLyricsBtn{background:rgba(105,190,220,.14);border-color:rgba(105,190,220,.3)}
+.lyrics-editor .lyrics-status{max-width:55%;font-size:9px}
+
+
+/* Large, dedicated lyrics workspace: independent from the compact expanded player. */
+.lyrics-editor-overlay[hidden]{display:none!important}
+.lyrics-editor-overlay{position:fixed;inset:0;z-index:250;display:grid;place-items:center;padding:clamp(10px,3vw,28px);background:rgba(4,6,18,.78);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);}
+.lyrics-editor-dialog{width:min(920px,100%);height:min(88vh,900px);display:flex;flex-direction:column;gap:16px;box-sizing:border-box;padding:clamp(17px,3vw,30px);overflow:hidden;border-radius:28px;border:1px solid rgba(255,255,255,.2);background:radial-gradient(ellipse at 10% 0%,rgba(157,126,255,.22),transparent 46%),linear-gradient(145deg,rgba(30,33,58,.98),rgba(10,14,31,.98));box-shadow:0 28px 100px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18)}
+.lyrics-editor-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex:none}.lyrics-editor-kicker{font-size:10px;letter-spacing:2px;color:#c5b5ff;font-weight:800;margin-bottom:7px}.lyrics-editor-top h2{font-size:clamp(20px,3vw,27px);margin:0;color:#fff}.lyrics-editor-top p{font-size:13px;line-height:1.5;color:#b7b8d0;margin:7px 0 0}.lyrics-editor-close{width:42px;height:42px;flex:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font-size:26px}
+.lyrics-editor-dialog textarea{width:100%;min-height:0;flex:1;box-sizing:border-box;resize:none;border:1px solid rgba(255,255,255,.17);border-radius:18px;padding:18px;background:rgba(4,7,20,.52);color:#f5f1ff;font:16px/1.85 system-ui,sans-serif;outline:none;overflow:auto}.lyrics-editor-dialog textarea:focus{border-color:rgba(190,165,255,.55);box-shadow:0 0 0 3px rgba(157,126,255,.1)}
+.lyrics-editor-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex:none}.lyrics-editor-status{display:flex;align-items:center;gap:12px;min-width:0}.lyrics-editor-status strong{font-size:19px;color:#d8caff;white-space:nowrap;font-variant-numeric:tabular-nums}.lyrics-editor-status .lyrics-status{font-size:12px;max-width:460px}.lyrics-editor-actions{display:flex;gap:10px;flex:none}.lyrics-editor-actions button{min-height:48px;padding:12px 20px;border:1px solid rgba(255,255,255,.2);border-radius:15px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:750}.lyrics-editor-actions #autoSyncLyricsBtn{background:rgba(105,190,220,.2);border-color:rgba(105,190,220,.4)}.lyrics-editor-actions #saveLyricsBtn{background:rgba(157,126,255,.3);border-color:rgba(183,158,255,.45)}
+.lyrics-sync-preview{flex:0 0 clamp(240px,34vh,300px);height:clamp(240px,34vh,300px);min-height:240px;max-height:300px;box-sizing:border-box;overflow:hidden;overscroll-behavior:contain;padding:12px 14px;border-radius:18px;background:rgba(4,7,20,.48);border:1px solid rgba(255,255,255,.13);display:block;position:relative}.lyrics-sync-page{display:none;width:100%;height:100%;min-height:0;box-sizing:border-box;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px}.lyrics-sync-page.active{display:grid}.lyrics-sync-row{position:relative;display:flex;align-items:center;min-height:0;box-sizing:border-box;font-size:clamp(18px,2.3vw,23px);line-height:1.3;color:rgba(235,230,255,.72);padding:10px 44px 10px 14px;border-radius:13px;overflow-wrap:anywhere;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);transition:background .2s,border-color .2s,opacity .2s}.lyrics-sync-row.current{color:#fff;background:rgba(157,126,255,.2);border-color:rgba(190,165,255,.65);box-shadow:inset 3px 0 0 rgba(190,165,255,.95);font-weight:750}.lyrics-sync-row.marked{color:rgba(222,255,240,.9);background:rgba(70,190,135,.12);border-color:rgba(95,210,155,.24);box-shadow:inset 3px 0 0 rgba(95,210,155,.75)}.lyrics-sync-row.marked::after{content:'✓';position:absolute;right:13px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;color:#a8f0c9;background:rgba(65,180,125,.2)}.lyrics-editor-dialog.syncing textarea{display:none}
+@media(max-width:600px){.lyrics-sync-preview{flex-basis:250px;height:250px;min-height:250px}.lyrics-editor-overlay{padding:8px}.lyrics-editor-dialog{height:94dvh;border-radius:21px;padding:16px;gap:12px}.lyrics-editor-top p{font-size:11px}.lyrics-editor-footer{align-items:stretch;flex-direction:column}.lyrics-editor-status{align-items:flex-start}.lyrics-editor-status .lyrics-status{font-size:11px}.lyrics-editor-actions{display:grid;grid-template-columns:1fr 1fr}.lyrics-editor-actions button{min-height:54px;padding:10px 8px;font-size:13px}.lyrics-editor-dialog textarea{font-size:15px;padding:14px}}
+
+@media(max-width:560px){.player{left:8px;right:8px;bottom:8px;width:auto;grid-template-columns:minmax(0,1fr) auto;padding:8px 10px;gap:6px}.player .player-center{grid-column:1/-1;grid-row:2}.player .volume{grid-column:2;grid-row:1}.player .now-cover{width:33px;height:33px}.player .controls{gap:15px}.player .control.main-play{width:31px;height:31px}.player.expanded{left:8px;right:8px;bottom:8px;width:auto;max-height:72vh;grid-template-columns:minmax(0,1fr) auto;padding:13px 13px;gap:10px;border-radius:25px}.player.expanded .now-playing{grid-column:1/-1;grid-row:1}.player.expanded .volume{grid-column:1/-1;grid-row:3;justify-content:flex-start;padding:0 3px}.player.expanded .volume input{max-width:120px}.player.expanded .expanded-lyrics{grid-row:2}.player.expanded .player-center{grid-row:4}.player.expanded .controls{gap:18px}.player.expanded .lyrics-lines{max-height:clamp(90px,20vh,150px)}}
+.player{cursor:default!important}.player.drag-ready{cursor:grab!important}.player.liquid-dragging{cursor:grabbing!important}
+@media(prefers-reduced-motion:reduce){.player,.expanded-lyrics{transition:none!important}.player.expanding,.player.collapsing{animation:none!important}}
+
+/* Corner-anchored FLIP morph: the chosen corner stays pinned inside the viewport. */
+.player{transform-origin:bottom right;overflow:hidden;will-change:transform,filter;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.player.expanded{overscroll-behavior:contain}
+
+\n/* ===== FIFFY v1.4 · Graphics Quality + Settings ===== */
+.settings-overlay[hidden]{display:none!important;visibility:hidden;pointer-events:none!important}.settings-overlay:not([hidden]){visibility:visible;pointer-events:auto!important}
+.settings-overlay{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:14px;background:rgba(3,5,15,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);pointer-events:auto!important;touch-action:pan-y}
+.settings-dialog{width:min(760px,100%);height:auto;max-height:min(90dvh,900px);display:flex;flex-direction:column;overflow:hidden!important;position:relative;isolation:isolate;pointer-events:auto!important;border-radius:28px;padding:clamp(18px,3vw,28px);background:linear-gradient(145deg,rgba(27,31,55,.96),rgba(9,13,29,.96));border:1px solid rgba(255,255,255,.2);box-shadow:0 28px 100px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.2)}
+.settings-head{position:relative;z-index:20;flex:none;pointer-events:auto!important;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:22px}.settings-kicker{font-size:9px;letter-spacing:2px;font-weight:850;color:#c4b2ff}.settings-head h2{font-size:26px;margin:5px 0;color:#fff}.settings-head p{font-size:12px;color:#aeb0c9;margin:0}.settings-close{position:relative;z-index:30;pointer-events:auto!important;touch-action:manipulation;cursor:pointer;width:38px;height:38px;border:1px solid rgba(255,255,255,.16);border-radius:13px;background:rgba(255,255,255,.08);color:#fff;font-size:24px}
+.settings-content{position:relative;z-index:10;pointer-events:auto!important;display:grid;gap:17px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 3px 8px}.settings-section{padding:16px;border:1px solid rgba(255,255,255,.11);border-radius:19px;background:rgba(255,255,255,.035)}.settings-section-title{display:grid;gap:4px;margin-bottom:13px}.settings-section-title strong,.setting-copy strong{font-size:13px;color:#fff}.settings-section-title span,.setting-copy span{font-size:10px;line-height:1.55;color:#a6a9c1}
+.quality-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quality-option{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:91px;padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:15px;background:rgba(255,255,255,.045);color:#fff;text-align:left;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s,box-shadow .35s}.quality-option strong{font-size:12px;letter-spacing:.6px}.quality-option span{font-size:10px;color:#d7d0ff}.quality-option small{font-size:9px;color:#969ab5;line-height:1.4}.quality-option.selected{border-color:rgba(184,163,255,.65);background:linear-gradient(130deg,rgba(155,126,255,.2),rgba(95,190,220,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 25px rgba(110,95,200,.12)}.quality-option:active{transform:scale(.985)}
+.beat-setting{display:flex;justify-content:space-between;align-items:center;gap:15px}.setting-copy{display:grid;gap:5px;max-width:540px}.switch{position:relative;display:inline-flex;flex:none;width:48px;height:28px}.switch input{position:absolute;opacity:0;width:1px;height:1px}.switch-track{position:absolute;inset:0;border-radius:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.15);transition:background .25s}.switch-track:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 2px 7px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.2,.8,.2,1)}.switch input:checked+.switch-track{background:linear-gradient(120deg,#8c70ee,#54bcd7)}.switch input:checked+.switch-track:before{transform:translateX(20px)}.switch input:disabled+.switch-track{opacity:.35;cursor:not-allowed}
+.background-actions{display:flex;gap:8px;flex-wrap:wrap}.settings-action,.settings-done{border:1px solid rgba(190,170,255,.35);border-radius:12px;padding:10px 14px;background:rgba(150,120,255,.19);color:#f5f1ff;font-size:11px;font-weight:700}.settings-action.secondary{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}.background-note{margin-top:9px;font-size:9px;color:#999db8}.settings-footer{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;flex:none;margin-top:12px;padding:12px 2px max(2px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(12,16,34,.88),rgba(12,16,34,.98));border-top:1px solid rgba(255,255,255,.10);pointer-events:auto}.settings-footer span{font-size:9px;color:#9296b1}.settings-done{position:relative;z-index:10;min-height:44px;min-width:104px;padding:10px 22px;background:linear-gradient(120deg,rgba(151,122,255,.4),rgba(82,174,211,.28));pointer-events:auto;touch-action:manipulation;cursor:pointer;flex:none}
+body.custom-wallpaper{background-color:#080a14!important;background-image:linear-gradient(180deg,rgba(5,7,17,.36),rgba(5,7,17,.70)),var(--fiffy-wallpaper)!important;background-position:center;background-size:cover;background-attachment:fixed}
+/* LOW: render-first, no decorative motion or backdrop filters. */
+body.quality-low *,body.quality-low *:before,body.quality-low *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.quality-low .glass,body.quality-low .nav,body.quality-low .quick-card,body.quality-low .chip,body.quality-low .icon-btn,body.quality-low .small-btn,body.quality-low .track,body.quality-low .player,body.quality-low .track-menu{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;box-shadow:none!important}
+body.quality-low .glass{background:rgba(19,22,42,.97)!important;border-color:rgba(255,255,255,.09)!important}
+body.quality-low .glass:before,body.quality-low .glass:after,body.quality-low .nav:before{display:none!important}
+body.quality-low .nav{background:transparent!important}
+/* MEDIUM intentionally preserves the current v1.3 visual language. */
+body.quality-medium .glass{backdrop-filter:blur(28px) saturate(170%)!important;-webkit-backdrop-filter:blur(28px) saturate(170%)!important}
+/* HIGH: glass has visible optical edges, highlights and layered reflection, not blur alone. */
+body.quality-high .glass,body.quality-high .player{background:linear-gradient(132deg,rgba(221,232,255,.105),rgba(110,158,205,.045) 43%,rgba(255,255,255,.025))!important;border-color:rgba(222,237,255,.27)!important;backdrop-filter:blur(17px) saturate(225%) contrast(112%)!important;-webkit-backdrop-filter:blur(17px) saturate(225%) contrast(112%)!important;box-shadow:0 18px 58px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(180,215,255,.13),0 0 25px rgba(115,160,255,.08)!important}
+body.quality-high .glass:before{opacity:1!important;background:linear-gradient(118deg,rgba(255,255,255,.25),transparent 24%,rgba(135,195,255,.07) 58%,transparent 75%),radial-gradient(ellipse at var(--mx,25%) var(--my,0%),rgba(225,242,255,.24),transparent 52%)!important}
+body.quality-high .glass:after{display:block!important;content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(145deg,transparent 0 35%,rgba(255,255,255,.12) 48%,transparent 57%),linear-gradient(0deg,rgba(110,170,255,.08),transparent 25%);opacity:.65;mix-blend-mode:screen}
+body.quality-high .nav{transition:transform .48s cubic-bezier(.22,1,.36,1),background .48s,border-color .48s,box-shadow .48s,border-radius .48s!important;will-change:transform,border-radius}
+/* EXTREME: clearer glass, stronger edge optics and a slow moving specular sheen. */
+body.quality-extreme .glass,body.quality-extreme .player{background:linear-gradient(132deg,rgba(230,242,255,.055),rgba(115,177,220,.022) 42%,rgba(255,255,255,.012))!important;border:1px solid rgba(226,243,255,.38)!important;backdrop-filter:blur(8px) saturate(245%) contrast(118%)!important;-webkit-backdrop-filter:blur(8px) saturate(245%) contrast(118%)!important;box-shadow:0 20px 70px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.52),inset 0 -1px 0 rgba(155,210,255,.2),0 0 32px rgba(130,190,255,.13)!important}
+body.quality-extreme .glass:before{opacity:1!important;background:radial-gradient(ellipse at var(--mx,25%) var(--my,0%),rgba(255,255,255,.28),transparent 48%),linear-gradient(118deg,rgba(255,255,255,.30),transparent 18%,rgba(120,200,255,.10) 53%,transparent 74%)!important}
+body.quality-extreme .glass:after{display:block!important;content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;background:linear-gradient(112deg,transparent 15%,rgba(255,255,255,.20) 32%,rgba(165,220,255,.08) 39%,transparent 53%),linear-gradient(0deg,rgba(150,205,255,.12),transparent 24%);opacity:.8;mix-blend-mode:screen;animation:extremeGlassSheen 8s ease-in-out infinite}
+@keyframes extremeGlassSheen{0%,100%{transform:translateX(-8%);opacity:.55}50%{transform:translateX(8%);opacity:.9}}
+body.quality-extreme .nav{transition:transform .62s cubic-bezier(.2,.95,.25,1),background .58s,border-color .58s,box-shadow .58s,border-radius .58s!important;will-change:transform,border-radius,box-shadow}
+body.quality-extreme .nav.active:before{background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(135,195,255,.14) 50%,rgba(190,150,255,.12))!important;border-color:rgba(245,250,255,.36)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.48),inset 0 -8px 18px rgba(115,165,220,.12),0 8px 28px rgba(0,0,0,.18)!important}
+body.quality-extreme.beat-glass-on .glass:after{animation-duration:2.4s}
+body.quality-extreme.beat-pulse .glass{box-shadow:0 20px 70px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.55),0 0 36px rgba(135,205,255,var(--beat-strength,.12))!important}
+body.quality-extreme.beat-pulse .player{border-color:rgba(235,248,255,.48)!important}
+@media(max-width:600px){.settings-dialog{width:100%;max-height:calc(100dvh - 20px);padding:16px;border-radius:22px}.quality-options{gap:7px}.quality-option{min-height:88px;padding:10px}.settings-footer{align-items:flex-end}.settings-footer span{max-width:58%}}
+@media(prefers-reduced-motion:reduce){body.quality-high .nav,body.quality-extreme .nav,body.quality-extreme .glass:after{animation:none!important;transition:none!important}}
+
+
+/* ===== FIFFY v1.4 · Graphics Quality refinement (Beta 2) ===== */
+/* LOW is genuinely static: no jelly deformation, glow tracking, or morph animation. */
+body.quality-low .player,
+body.quality-low .player.liquid-pressing,
+body.quality-low .player.liquid-dragging,
+body.quality-low .player.liquid-release,
+body.quality-low .player.liquid-release-dragged,
+body.quality-low .player.liquid-player-settle,
+body.quality-low .glass,
+body.quality-low .glass.liquid-attracted,
+body.quality-low .glass.liquid-settle,
+body.quality-low .hero.liquid-attracted,
+body.quality-low .hero.liquid-settle,
+body.quality-low .nav.liquid-attracted,
+body.quality-low .quick-card.liquid-attracted,
+body.quality-low .track.liquid-attracted,
+body.quality-low .chip.liquid-attracted{
+  animation:none!important;transition:none!important;scale:1!important;filter:none!important;
+  box-shadow:none!important;
+}
+body.quality-low .player.liquid-pressing{transform:translateX(-50%)!important;}
+body.quality-low .player.player-glow-active,
+body.quality-low .player.liquid-dragging{background-image:linear-gradient(135deg,rgba(255,255,255,.07),rgba(116,128,190,.035) 55%,rgba(65,160,190,.025))!important}
+body.quality-low .glass:before,body.quality-low .glass:after{display:none!important;opacity:0!important}
+/* MEDIUM keeps the existing motion, but makes the liquid deformation restrained. */
+body.quality-medium .liquid-attracted{scale:1.002 1.001!important;filter:saturate(1.015) brightness(1.008)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.13)!important;transition:scale .2s ease,filter .2s ease!important}
+body.quality-medium .liquid-settle,body.quality-medium .hero.liquid-settle,
+body.quality-medium .player.liquid-player-settle,
+body.quality-medium .player.liquid-release,
+body.quality-medium .player.liquid-release-dragged{animation-duration:.2s!important}
+body.quality-medium .player.player-glow-active{background-image:radial-gradient(circle 84px at var(--player-glow-x,50%) var(--player-glow-y,50%),rgba(235,245,255,.09),transparent 78%),linear-gradient(135deg,rgba(255,255,255,.09),rgba(116,128,190,.05) 55%,rgba(65,160,190,.035))!important}
+/* HIGH: preserve the glass, reduce jelly movement and remove wandering highlight spots. */
+body.quality-high .liquid-attracted{scale:1.003 1.002!important;filter:saturate(1.025) brightness(1.012)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)!important;transition:scale .24s cubic-bezier(.2,.8,.2,1),filter .24s ease!important}
+body.quality-high .liquid-settle,body.quality-high .hero.liquid-settle,
+body.quality-high .player.liquid-player-settle,
+body.quality-high .player.liquid-release,
+body.quality-high .player.liquid-release-dragged{animation-duration:.22s!important}
+body.quality-high .glass:before{background:linear-gradient(135deg,rgba(255,255,255,.13),transparent 34%,rgba(145,190,255,.035) 72%,transparent)!important;opacity:.72!important}
+body.quality-high .glass.is-lit{background-image:linear-gradient(135deg,rgba(255,255,255,.105),rgba(135,160,210,.035) 48%,rgba(255,255,255,.025))!important}
+body.quality-high .player.player-glow-active,body.quality-high .player.liquid-dragging{background-image:linear-gradient(135deg,rgba(255,255,255,.105),rgba(116,128,190,.065) 55%,rgba(65,160,190,.045))!important}
+/* EXTREME: clear crystal-like glass, optical edge bands and layered surface refraction.
+   Keep the background legible through the panel; the glass itself supplies the reflections. */
+body.quality-extreme .glass,body.quality-extreme .player{
+  background:linear-gradient(122deg,rgba(240,250,255,.025) 0%,rgba(175,220,255,.012) 28%,rgba(255,255,255,.035) 48%,rgba(115,190,235,.012) 72%,rgba(255,255,255,.025) 100%)!important;
+  backdrop-filter:blur(2px) saturate(185%) contrast(108%)!important;
+  -webkit-backdrop-filter:blur(2px) saturate(185%) contrast(108%)!important;
+  border:1px solid rgba(235,249,255,.48)!important;
+  box-shadow:0 18px 58px rgba(0,0,0,.24),inset 0 1.5px 0 rgba(255,255,255,.68),inset 1px 0 0 rgba(255,255,255,.24),inset -1px 0 0 rgba(145,210,255,.22),inset 0 -1px 0 rgba(170,220,255,.30),0 0 24px rgba(130,205,255,.10)!important;
+}
+body.quality-extreme .glass:before{
+  opacity:1!important;
+  background:radial-gradient(ellipse 72% 48% at var(--mx,28%) var(--my,8%),rgba(255,255,255,.24),transparent 68%),
+    linear-gradient(112deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.04) 12%,transparent 27%,rgba(140,215,255,.09) 58%,transparent 76%),
+    linear-gradient(180deg,rgba(255,255,255,.12),transparent 24%,rgba(105,190,245,.035) 78%,rgba(255,255,255,.10))!important;
+  mix-blend-mode:screen!important;
+}
+body.quality-extreme .glass:after{display:block!important;content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(90deg,rgba(255,255,255,.22),transparent 1.2%,transparent 98.5%,rgba(185,230,255,.18)),
+    radial-gradient(ellipse at 50% -18%,rgba(255,255,255,.18),transparent 58%),
+    linear-gradient(155deg,transparent 38%,rgba(220,245,255,.10) 48%,transparent 56%);
+  opacity:.82;mix-blend-mode:screen;animation:none!important;
+}
+body.quality-extreme .liquid-attracted{scale:1.006 1.004!important;filter:saturate(1.07) brightness(1.025)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 8px 26px rgba(115,195,255,.10)!important;transition:scale .18s cubic-bezier(.2,.9,.25,1),filter .18s ease!important}
+body.quality-extreme .glass.is-lit:before{background:radial-gradient(ellipse 110px 70px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 78%),linear-gradient(112deg,rgba(255,255,255,.28),transparent 24%,rgba(140,215,255,.08) 60%,transparent 80%)!important}
+body.quality-extreme .player.player-glow-active{background-image:radial-gradient(circle 100px at var(--player-glow-x,50%) var(--player-glow-y,50%),rgba(245,252,255,.16),transparent 78%),linear-gradient(122deg,rgba(240,250,255,.025),rgba(175,220,255,.012) 45%,rgba(255,255,255,.035))!important}
+
+</style>
+</head>
+<body>
+<div class="glow one"></div><div class="glow two"></div>
+<div class="app">
+<aside class="sidebar glass">
+<div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15V9M8 19V5M12 15V9M16 19V5M20 15V9"/></svg></div><div><div class="brand-name">FIFFY</div><div class="brand-sub">MUSIC PLAYER</div></div></div>
+<div class="nav-label">MENU UTAMA</div>
+<nav>
+<button class="nav active" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Beranda</span></button>
+<button class="nav" data-view="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Semua Musik</span></button>
+<button class="nav" data-view="favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 8.7c0 5.5-8.8 11-8.8 11S3.2 14.2 3.2 8.7A4.7 4.7 0 0 1 12 6.5a4.7 4.7 0 0 1 8.8 2.2z"/></svg><span>Favorit</span></button>
+<button class="nav" id="updateInfoNav" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Info Update</span><span class="update-tag">BARU</span></button>
+<button class="nav" id="settingsNav" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.82.5l-.06.06h-3.4l-.03-.08a1.7 1.7 0 0 0-1.38-1.16 1.7 1.7 0 0 0-1.5.55l-.06.06-2.94-1.7.02-.08a1.7 1.7 0 0 0-.5-1.82l-.06-.06v-3.4l.08-.03a1.7 1.7 0 0 0 1.16-1.38 1.7 1.7 0 0 0-.55-1.5l-.06-.06 1.7-2.94.08.02a1.7 1.7 0 0 0 1.82-.5l.06-.06h3.4l.03.08a1.7 1.7 0 0 0 1.38 1.16 1.7 1.7 0 0 0 1.5-.55l.06-.06 2.94 1.7-.02.08a1.7 1.7 0 0 0 .5 1.82l.06.06z"/></svg><span>Pengaturan</span></button>
+</nav>
+<div class="nav-label">KOLEKSI</div><nav><button class="nav" id="addCategoryNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg><span>Buat Playlist</span></button></nav>
+<div id="categoryNav"></div><div class="side-spacer"></div><div class="creator"><strong>Created by Rafif</strong><br><span class="version">FIFFY v1.4 · TEST BUILD</span></div>
+</aside>
+<main class="main">
+<div class="topbar"><div class="greeting"><strong>Ruang musikmu</strong><br>Semua yang ingin kamu dengarkan.</div><div class="top-actions">
+<button class="icon-btn" id="backupBtn" title="Backup" aria-label="Backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></button>
+<button class="icon-btn" id="restoreBtn" title="Restore" aria-label="Restore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 8v13m-5-5 5 5 5-5M4 4h16v5"/></svg></button>
+</div></div>
+<section class="hero glass"><div class="hero-content"><div class="eyebrow">FIFFY MUSIC EXPERIENCE</div><h1>Nikmati musikmu.</h1><p>Satu ruang untuk semua lagu favoritmu.</p><button class="primary" id="heroUpload">＋ Tambahkan Musik</button></div><div class="hero-art"><svg id="heroEqualizer" viewBox="0 0 80 80" aria-hidden="true"><rect class="eq-bar" data-eq="0" x="9" y="35" width="6" height="10" rx="3"/><rect class="eq-bar" data-eq="1" x="20" y="25" width="6" height="30" rx="3"/><rect class="eq-bar" data-eq="2" x="31" y="32" width="6" height="16" rx="3"/><rect class="eq-bar" data-eq="3" x="42" y="15" width="6" height="50" rx="3"/><rect class="eq-bar" data-eq="4" x="53" y="29" width="6" height="22" rx="3"/><rect class="eq-bar" data-eq="5" x="64" y="23" width="6" height="34" rx="3"/></svg></div></section>
+<div class="section-head"><h2>Perpustakaan musik</h2><div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" placeholder="Cari judul atau nama file..."></div></div>
+<div class="quick-grid">
+<div class="quick-card glass" data-view="all"><div class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></div><strong>Semua Musik</strong><small id="totalCount">0 lagu tersimpan</small></div>
+<div class="quick-card glass" data-view="favorites"><div class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 8.7c0 5.5-8.8 11-8.8 11S3.2 14.2 3.2 8.7A4.7 4.7 0 0 1 12 6.5a4.7 4.7 0 0 1 8.8 2.2z"/></svg></div><strong>Favorit</strong><small id="favoriteCount">0 lagu favorit</small></div>
+<div class="quick-card glass" id="backupCard"><div class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></div><strong>Backup koleksi</strong><small>Simpan salinan musikmu</small></div>
+</div>
+<div class="section-head"><h2 id="listTitle">Semua lagu</h2><span id="listCount">0 lagu</span></div>
+<div class="category-chips" id="chips"></div><div class="track-list" id="trackList" style="margin-top:13px"></div>
+</main></div>
+<div class="player glass" id="playerBar" title="Klik dua kali untuk memperluas atau mengecilkan. Tahan 0,5 detik untuk memindahkan.">
+<div class="now-playing"><div class="now-cover" id="nowCover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></div><div class="now-text"><strong id="nowTitle">Belum ada lagu diputar</strong><small id="nowArtist">Pilih lagu dari koleksimu</small></div></div>
+<div class="player-center"><div class="controls">
+<button class="control" id="shuffleBtn" title="Acak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m16 3 5 5-5 5M3 7h2.5c5 0 8 10 13 10H21M16 16l5 5-5-5M3 17h2.5c1.4 0 2.6-1.1 3.7-2.5M14 9c1.4-1.2 2.5-2 4.5-2H21"/></svg></button>
+<button class="control" id="prevBtn" title="Sebelumnya"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zm13 0v14L9 12z"/></svg></button>
+<button class="control main-play" id="playBtn" title="Putar"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+<button class="control" id="nextBtn" title="Berikutnya"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button>
+<button class="control" id="repeatBtn" title="Ulangi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg></button>
+</div><div class="timeline"><span id="currentTime">0:00</span><input type="range" id="progress" min="0" max="1000" value="0"><span id="duration">0:00</span></div></div>
+<div class="volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10v4h4l5 4V6l-5 4H4zm13-2a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"/></svg><input type="range" id="volume" min="0" max="1" step=".01" value=".8"></div>
+<div class="expanded-lyrics" id="expandedLyrics" aria-live="polite"><div class="lyrics-head"><span>LYRICS</span><div style="display:flex;align-items:center;gap:8px"><span id="lyricsLookupState">MANUAL LYRICS</span><button type="button" id="editLyricsBtn">Edit lirik</button></div></div><div class="lyrics-lines" id="lyricsLines"><span class="lyrics-empty">Perluas pemutar untuk melihat lirik lagu.</span></div><div class="lyrics-source" id="lyricsSource"></div></div>
+</div>
+<input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" multiple><input type="file" id="restoreInput" accept=".json,application/json"><audio id="audio" preload="auto" playsinline webkit-playsinline></audio><div class="toast" id="toast"></div>
+
+
+<div class="settings-overlay" id="settingsOverlay" hidden aria-hidden="true" style="display:none!important;visibility:hidden;pointer-events:none">
+  <section class="settings-dialog glass" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <header class="settings-head"><div><div class="settings-kicker">FIFFY PERSONALIZATION</div><h2 id="settingsTitle">Settings</h2><p>Atur tampilan dan pengalaman musikmu.</p></div><button class="settings-close" id="closeSettings" aria-label="Tutup">×</button></header>
+    <div class="settings-content">
+      <section class="settings-section"><div class="settings-section-title"><strong>Graphics Quality</strong><span id="qualityDescription">Tampilan standar dengan animasi ringan.</span></div>
+        <div class="quality-options" role="group" aria-label="Graphics Quality">
+          <button type="button" class="quality-option" data-quality="low"><strong>LOW</strong><span>Simple Mode</span><small>Tanpa animasi dan efek berat</small></button>
+          <button type="button" class="quality-option" data-quality="medium"><strong>MEDIUM</strong><span>Basic Motion</span><small>Blur dan animasi ringan</small></button>
+          <button type="button" class="quality-option" data-quality="high"><strong>HIGH</strong><span>Liquid Glass</span><small>Refraksi, refleksi, dan fluid motion</small></button>
+          <button type="button" class="quality-option" data-quality="extreme"><strong>EXTREME</strong><span>Ultra Liquid Glass</span><small>Transparansi dan efek paling lengkap</small></button>
+        </div>
+      </section>
+      <section class="settings-section beat-setting"><div class="setting-copy"><strong>Beat Reactive Glass</strong><span>Liquid Glass bereaksi halus terhadap beat dan bass lagu. Khusus EXTREME.</span></div><label class="switch"><input type="checkbox" id="beatReactiveToggle"><span class="switch-track"></span></label></section>
+      <section class="settings-section"><div class="settings-section-title"><strong>Custom Background</strong><span>Gunakan gambar sendiri sebagai latar belakang FIFFY.</span></div><div class="background-actions"><button type="button" class="settings-action" id="chooseBackgroundBtn">Pilih gambar</button><button type="button" class="settings-action secondary" id="removeBackgroundBtn">Hapus background</button><input type="file" id="backgroundInput" accept="image/*" hidden></div><div class="background-note" id="backgroundStatus">Background default FIFFY sedang digunakan.</div></section>
+    </div>
+    <footer class="settings-footer"><span>Pengaturan disimpan otomatis di perangkat ini.</span><button type="button" class="settings-done" id="settingsDone">Selesai</button></footer>
+  </section>
+</div>
+<div class="lyrics-editor-overlay" id="lyricsEditor" hidden aria-hidden="true">
+  <section class="lyrics-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="lyricsEditorTitle">
+    <header class="lyrics-editor-top"><div><div class="lyrics-editor-kicker">FIFFY · LYRICS STUDIO</div><h2 id="lyricsEditorTitle">Edit & sinkronkan lirik</h2><p>Tempel lirik per baris. Saat sinkronisasi, tandai tepat ketika baris mulai dinyanyikan.</p></div><button type="button" class="lyrics-editor-close" id="closeLyricsEditor" aria-label="Tutup">×</button></header>
+    <textarea id="lyricsInput" placeholder="Tempel lirik di sini. Satu baris untuk setiap baris lirik."></textarea>
+    <div class="lyrics-sync-preview" id="lyricsSyncPreview" hidden></div>
+    <div class="lyrics-editor-footer"><div class="lyrics-editor-status"><strong id="lyricsSyncCount">0/0</strong><span id="lyricsEditHint" class="lyrics-status">Tempel lirik per baris, lalu simpan atau sinkronkan saat lagu diputar.</span></div><div class="lyrics-editor-actions"><button type="button" id="autoSyncLyricsBtn">Sync saat diputar</button><button type="button" id="saveLyricsBtn">Simpan lirik</button></div></div>
+  </section>
+</div>
+<div class="playlist-overlay" id="playlistOverlay" aria-hidden="true">
+  <section class="playlist-dialog" role="dialog" aria-modal="true" aria-labelledby="playlistDialogTitle">
+    <div class="playlist-dialog-head"><div><div class="playlist-dialog-kicker">FIFFY COLLECTION</div><h3 id="playlistDialogTitle">Buat playlist</h3><p id="playlistDialogHint">Beri nama untuk koleksi musik barumu.</p></div><button class="playlist-close" id="playlistClose" aria-label="Tutup">×</button></div>
+    <div id="playlistDialogBody"></div>
+  </section>
+</div>
+<script>
+const $=id=>document.getElementById(id),audio=$("audio");
+let db,tracks=[],categories=[],currentId=null,queue=[],queueIndex=-1,currentView="home",activeCategory=null,shuffle=false,repeat="all",currentObjectUrl=null,currentCoverUrl=null;
+const request=indexedDB.open("FIFFY_LIBRARY_V125",1);
+request.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains("tracks"))d.createObjectStore("tracks",{keyPath:"id"});if(!d.objectStoreNames.contains("categories"))d.createObjectStore("categories",{keyPath:"id"})};
+request.onsuccess=async e=>{db=e.target.result;await loadData();render()};
+request.onerror=()=>notify("Penyimpanan browser tidak dapat dibuka.");
+function store(name,mode="readonly"){return db.transaction(name,mode).objectStore(name)}
+function getAll(name){return new Promise((resolve,reject)=>{const r=store(name).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function save(name,value){return new Promise((resolve,reject)=>{const r=store(name,"readwrite").put(value);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
+function remove(name,id){return new Promise((resolve,reject)=>{const r=store(name,"readwrite").delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
+async function loadData(){tracks=await getAll("tracks");categories=await getAll("categories")}
+function notify(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove("show"),2400)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function formatTime(s){if(!Number.isFinite(s))return"0:00";return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")}
+function render(){renderNav();renderChips();renderTracks();$("totalCount").textContent=tracks.length+" lagu tersimpan";$("favoriteCount").textContent=tracks.filter(t=>t.favorite).length+" lagu favorit"}
+function renderNav(){document.querySelectorAll(".nav[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===currentView));$("categoryNav").innerHTML=categories.map(c=>`<button class="nav ${activeCategory===c.id?"active":""}" data-category="${c.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h7l2 2h9v11H3z"/></svg><span>${escapeHTML(c.name)}</span></button>`).join("")}
+function getVisibleTracks(){const q=$("search").value.toLowerCase().trim();let list=tracks.slice().sort((a,b)=>(b.added||0)-(a.added||0));if(currentView==="favorites")list=list.filter(t=>t.favorite);if(activeCategory)list=list.filter(t=>(t.categories||[]).includes(activeCategory));if(q)list=list.filter(t=>(t.name+" "+t.fileName).toLowerCase().includes(q));return list}
+function renderChips(){$("chips").innerHTML=`<button class="chip ${!activeCategory?"active":""}" data-chip="">Semua</button>${categories.map(c=>`<button class="chip ${activeCategory===c.id?"active":""}" data-chip="${c.id}">${escapeHTML(c.name)}</button>`).join("")}`}
+function renderTracks(){const list=getVisibleTracks();const active=activeCategory?categories.find(c=>c.id===activeCategory):null;$("listTitle").textContent=currentView==="favorites"?"Lagu favorit":active?active.name:"Semua lagu";$("listCount").textContent=list.length+" lagu";if(active){$("listCount").innerHTML=list.length+` lagu <button class="delete-playlist" data-delete-playlist="${active.id}" title="Hapus playlist">Hapus playlist</button>`}if(!list.length){$("trackList").innerHTML=`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>Belum ada lagu di sini.<br>Tambahkan musik untuk mulai mendengarkan.</div>`;return}$("trackList").innerHTML=list.map(t=>`<div class="track ${currentId===t.id?"playing":""}"><div class="cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></div><div class="track-info"><strong>${escapeHTML(t.name)}</strong><small>${escapeHTML(t.fileName||"Audio")} ${currentId===t.id&&!audio.paused?" · Sedang diputar":""}</small></div><div class="track-actions"><button class="play-row" data-play="${t.id}" title="Putar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="${currentId===t.id&&!audio.paused?"M7 5h4v14H7zm7 0h4v14h-4z":"M8 5v14l11-7z"}"/></svg></button><div class="track-menu-wrap"><button class="more-btn" data-more="${t.id}" title="Opsi lagu" aria-label="Opsi lagu"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="track-menu" data-menu="${t.id}"><button data-action="favorite" data-id="${t.id}">${t.favorite?"♥ Hapus dari favorit":"♡ Favoritkan lagu"}</button><button data-action="playlist" data-id="${t.id}">＋ Tambah ke playlist</button>${active&&((t.categories||[]).includes(active.id))?`<button data-action="move-playlist" data-id="${t.id}">⇄ Pindahkan ke playlist</button><button class="danger" data-action="remove-playlist" data-id="${t.id}">− Hapus dari playlist ini</button>`:""}<button class="danger" data-action="delete-track" data-id="${t.id}">⌫ Hapus lagu</button></div></div></div></div>`).join("")}
+function decodeID3Text(bytes){
+  if(!bytes||!bytes.length)return "";const enc=bytes[0],data=bytes.slice(1);
+  try{
+    if(enc===1||enc===2){let little=true,offset=0;if(enc===1&&data.length>=2){if(data[0]===0xFE&&data[1]===0xFF){little=false;offset=2}else if(data[0]===0xFF&&data[1]===0xFE){little=true;offset=2}}return new TextDecoder(little?"utf-16le":"utf-16be").decode(data.slice(offset)).replace(/\0/g,"").trim()}
+    if(enc===3)return new TextDecoder("utf-8").decode(data).replace(/\0/g,"").trim();
+    return new TextDecoder("windows-1252").decode(data).replace(/\0/g,"").trim();
+  }catch(e){return ""}
+}
+async function readAudioTags(file){
+  const meta={title:"",artist:"",album:"",coverBlob:null};
+  try{
+    const head= new Uint8Array(await file.slice(0,10).arrayBuffer());
+    if(head.length>=10&&String.fromCharCode(...head.slice(0,3))==="ID3"){
+      const version=head[3],size=(head[6]<<21)|(head[7]<<14)|(head[8]<<7)|head[9];
+      const bytes=new Uint8Array(await file.slice(10,10+size).arrayBuffer());let pos=0;
+      while(pos+10<=bytes.length){const id=String.fromCharCode(...bytes.slice(pos,pos+4));if(!/^[A-Z0-9]{4}$/.test(id)||id==="\0\0\0\0")break;
+        const b=bytes.slice(pos+4,pos+8);let len=version===4?((b[0]<<21)|(b[1]<<14)|(b[2]<<7)|b[3]):((b[0]<<24)|(b[1]<<16)|(b[2]<<8)|b[3]);
+        if(!len||pos+10+len>bytes.length)break;const value=decodeID3Text(bytes.slice(pos+10,pos+10+len));
+        if(id==="TIT2")meta.title=value;if(id==="TPE1")meta.artist=value;if(id==="TALB")meta.album=value;
+        if(id==="APIC"&&!meta.coverBlob){try{const frame=bytes.slice(pos+10,pos+10+len);let q=1;while(q<frame.length&&frame[q]!==0)q++;const mime=new TextDecoder("ascii").decode(frame.slice(1,q))||"image/jpeg";q++;q++;const enc=frame[0];if(enc===1||enc===2){while(q+1<frame.length&&!(frame[q]===0&&frame[q+1]===0))q+=2;q+=2}else{while(q<frame.length&&frame[q]!==0)q++;q++}if(q<frame.length)meta.coverBlob=new Blob([frame.slice(q)],{type:mime})}catch(e){}}
+        pos+=10+len;
+      }
+    }
+    if(!meta.title||!meta.artist){const tail=new Uint8Array(await file.slice(Math.max(0,file.size-128)).arrayBuffer());if(tail.length===128&&String.fromCharCode(...tail.slice(0,3))==="TAG"){
+      const read=(a,b)=>new TextDecoder("windows-1252").decode(tail.slice(a,b)).replace(/\0/g,"").trim();
+      if(!meta.title)meta.title=read(3,33);if(!meta.artist)meta.artist=read(33,63);if(!meta.album)meta.album=read(63,93);
+    }}
+  }catch(e){}
+  return meta;
+}
+function getFileDuration(file){return new Promise(resolve=>{const probe=new Audio(),url=URL.createObjectURL(file);let done=false;const finish=v=>{if(done)return;done=true;URL.revokeObjectURL(url);probe.removeAttribute("src");probe.load();resolve(Number.isFinite(v)&&v>0?v:null)};probe.preload="metadata";probe.onloadedmetadata=()=>finish(probe.duration);probe.onerror=()=>finish(null);probe.src=url;probe.load();setTimeout(()=>finish(null),6500)})}
+async function addFiles(files){
+  const list=Array.from(files).filter(f=>f.type.startsWith("audio/")||/\.(mp3|wav|m4a|ogg|flac|aac)$/i.test(f.name));
+  if(!list.length){notify("File audio tidak ditemukan.");return}
+  let added=0;
+  for(const file of list){
+    const exists=tracks.some(t=>t.fileName===file.name&&t.size===file.size);if(exists)continue;
+    const tags=await readAudioTags(file);const fallback=file.name.replace(/\.[^.]+$/ ,"");
+    const name=tags.title||fallback;const fileArtistMatch=fallback.match(/^(.+?)\s[-–—]\s(.+)$/);const inferredArtist=tags.artist||(fileArtistMatch?fileArtistMatch[1].trim():"");const inferredTitle=(!tags.title&&fileArtistMatch)?fileArtistMatch[2].trim():name;const t={id:uid(),name:inferredTitle,artist:inferredArtist,album:tags.album||"",coverBlob:tags.coverBlob||null,fileName:file.name,blob:file,size:file.size,favorite:false,categories:[],added:Date.now(),lyrics:"",lyricsType:"plain",lyricsProvider:"Manual",lyricsStatus:"manual"};
+    await save("tracks",t);tracks.push(t);added++;
+  }
+  render();notify(added?added+" lagu berhasil ditambahkan. Lirik bisa ditambahkan secara manual.":"Lagu tersebut sudah ada di koleksi.");
+}
+$("fileInput").addEventListener("change",e=>{addFiles(e.target.files);e.target.value=""});$("heroUpload").onclick=()=>$("fileInput").click();
+function updateMediaSession(track){
+  if(!("mediaSession" in navigator))return;
+  try{
+    navigator.mediaSession.metadata=new MediaMetadata({title:track.name||"FIFFY",artist:track.artist||track.fileName||"FIFFY Music Player",album:"FIFFY Library"});
+    navigator.mediaSession.playbackState=audio.paused?"paused":"playing";
+    navigator.mediaSession.setActionHandler("play",()=>togglePlay());
+    navigator.mediaSession.setActionHandler("pause",()=>audio.pause());
+    navigator.mediaSession.setActionHandler("previoustrack",()=>previousTrack());
+    navigator.mediaSession.setActionHandler("nexttrack",()=>nextTrack());
+    navigator.mediaSession.setActionHandler("seekbackward",(details)=>{audio.currentTime=Math.max(0,audio.currentTime-(details.seekOffset||10))});
+    navigator.mediaSession.setActionHandler("seekforward",(details)=>{audio.currentTime=Math.min(audio.duration||Infinity,audio.currentTime+(details.seekOffset||10))});
+  }catch(err){}
+}
+function setNowCover(blob){const el=$("nowCover");if(currentCoverUrl){URL.revokeObjectURL(currentCoverUrl);currentCoverUrl=null}el.classList.remove("has-art");el.style.backgroundImage="";if(blob){currentCoverUrl=URL.createObjectURL(blob);el.style.backgroundImage=`url("${currentCoverUrl}")`;el.classList.add("has-art")}}
+async function playTrack(id,list){if(list){queue=list.slice();queueIndex=queue.indexOf(id)}else{queue=getVisibleTracks().map(t=>t.id);queueIndex=queue.indexOf(id);if(queueIndex<0){queue=[id];queueIndex=0}}const t=tracks.find(x=>x.id===id);if(!t)return;currentId=id;if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=URL.createObjectURL(t.blob);setNowCover(t.coverBlob||null);audio.src=currentObjectUrl;prepareEqualizerSource(currentObjectUrl);$("nowTitle").textContent=t.name;$("nowArtist").textContent=t.artist||t.fileName||"FIFFY Library";updateMediaSession(t);renderLyrics();$("playIcon").innerHTML='<path d="M7 5h4v14H7zm7 0h4v14h-4z"/>';try{await audio.play()}catch(err){$("playIcon").innerHTML='<path d="M8 5v14l11-7z"/>';notify("Format audio ini tidak dapat diputar browser.")}renderTracks()}
+function togglePlay(){if(!currentId){const first=getVisibleTracks()[0];if(first)playTrack(first.id);else notify("Tambahkan lagu terlebih dahulu.");return}if(audio.paused){audio.play().catch(()=>notify("Tidak dapat memutar lagu."));}else audio.pause()}
+function updatePlayIcon(){$("playIcon").innerHTML=audio.paused?'<path d="M8 5v14l11-7z"/>':'<path d="M7 5h4v14H7zm7 0h4v14h-4z"/>';renderTracks()}
+
+audio.addEventListener("play",updatePlayIcon);audio.addEventListener("pause",updatePlayIcon);
+audio.addEventListener("play",()=>{if("mediaSession" in navigator)try{navigator.mediaSession.playbackState="playing"}catch(err){}});
+audio.addEventListener("pause",()=>{if("mediaSession" in navigator)try{navigator.mediaSession.playbackState="paused"}catch(err){}});
+/* v1.3.0.6 — analyse a muted companion element, never the audible player.
+   The main audio remains a native Safari media element; the analyser clone runs only while visible. */
+const heroArt=document.querySelector(".hero-art");
+const eqBars=Array.from(document.querySelectorAll("#heroEqualizer .eq-bar"));
+const eqBase=[10,30,16,50,22,34];
+let eqAudio=null,eqContext=null,eqAnalyser=null,eqSource=null,eqGain=null,eqData=null,eqRaf=0,eqObjectUrl=null;
+const eqBands=[[1,5],[5,13],[13,27],[27,48],[48,85],[85,150]];
+let eqSmoothLevels=[0,0,0,0,0,0];
+// Per-band adaptive reference: loud masters are compressed visually instead of pinning every bar at full height.
+let eqAutoReference=[.12,.12,.12,.12,.12,.12];
+function resetHeroEqualizer(){
+  if(heroArt)heroArt.classList.remove("is-playing");
+  eqSmoothLevels=[0,0,0,0,0,0];eqAutoReference=[.12,.12,.12,.12,.12,.12];
+  eqBars.forEach((bar,i)=>{const h=eqBase[i];bar.setAttribute("height",h);bar.setAttribute("y",40-h/2)});
+}
+function stopEqualizerFrame(){if(eqRaf){cancelAnimationFrame(eqRaf);eqRaf=0}}
+function drawHeroEqualizer(){
+  eqRaf=0;
+  if(document.hidden||audio.paused||audio.ended||!eqAnalyser||!eqData)return;
+  eqAnalyser.getByteFrequencyData(eqData);
+  const nyquist=eqContext.sampleRate/2;
+  eqBars.forEach((bar,i)=>{
+    const [lo,hi]=eqBands[i],from=Math.max(0,Math.floor(lo/nyquist*eqData.length));
+    const to=Math.min(eqData.length,Math.max(from+1,Math.ceil(hi/nyquist*eqData.length)));
+    let total=0,count=0;for(let j=from;j<to;j++){total+=eqData[j];count++}
+    const level=count?total/count/255:0;
+    // Learn each song's typical band level quickly, then let the reference ease down slowly.
+    const refRate=level>eqAutoReference[i]?.10:.006;
+    eqAutoReference[i]+=(level-eqAutoReference[i])*refRate;
+    const reference=Math.max(.085,eqAutoReference[i]*1.28);
+    const normalized=Math.max(0,Math.min(1,level/reference));
+    // Soft compression keeps loud tracks expressive and leaves headroom for peaks.
+    const target=Math.pow(normalized,.82)*.78;
+    const smoothing=target>eqSmoothLevels[i]?.30:.105;
+    eqSmoothLevels[i]+=(target-eqSmoothLevels[i])*smoothing;
+    const h=2+eqSmoothLevels[i]*46;
+    bar.setAttribute("height",h.toFixed(1));bar.setAttribute("y",(40-h/2).toFixed(1));
+  });
+  eqRaf=requestAnimationFrame(drawHeroEqualizer);
+}
+function startEqualizerFrame(){if(document.hidden||audio.paused||audio.ended||!eqAnalyser)return;if(heroArt)heroArt.classList.add("is-playing");if(!eqRaf)eqRaf=requestAnimationFrame(drawHeroEqualizer)}
+async function prepareEqualizerSource(url){
+  stopEqualizerFrame();
+  if(eqAudio){try{eqAudio.pause();eqAudio.removeAttribute("src");eqAudio.load()}catch(e){}}
+  eqAudio=null;eqSource=null;eqAnalyser=null;eqGain=null;eqData=null;eqObjectUrl=url;
+  if(!url||!(window.AudioContext||window.webkitAudioContext)){resetHeroEqualizer();return}
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!eqContext)eqContext=new AudioCtx();
+    eqAudio=new Audio();eqAudio.preload="auto";eqAudio.muted=false;eqAudio.volume=1;eqAudio.playsInline=true;eqAudio.src=url;
+    eqAnalyser=eqContext.createAnalyser();eqAnalyser.fftSize=2048;eqAnalyser.smoothingTimeConstant=.72;
+    // Keep the analyser in the active graph, then silence only its output.
+    // A muted companion element can feed zeroes to the analyser on Safari.
+    eqGain=eqContext.createGain();eqGain.gain.value=0;
+    eqSource=eqContext.createMediaElementSource(eqAudio);eqSource.connect(eqAnalyser);eqAnalyser.connect(eqGain);eqGain.connect(eqContext.destination);
+    eqData=new Uint8Array(eqAnalyser.frequencyBinCount);eqAudio.playbackRate=audio.playbackRate;
+  }catch(err){eqAudio=null;eqAnalyser=null;eqData=null;resetHeroEqualizer()}
+}
+async function syncHeroEqualizer(){
+  if(document.hidden||audio.paused||audio.ended){stopEqualizerFrame();if(eqAudio&&!eqAudio.paused)eqAudio.pause();if(eqContext&&eqContext.state==="running")try{await eqContext.suspend()}catch(e){}resetHeroEqualizer();return}
+  if(!eqAudio||eqObjectUrl!==audio.src)await prepareEqualizerSource(audio.src);
+  if(!eqAudio||!eqContext||!eqAnalyser){resetHeroEqualizer();return}
+  try{if(eqContext.state!=="running")await eqContext.resume();if(eqAudio.paused||Math.abs(eqAudio.currentTime-audio.currentTime)>.12){eqAudio.currentTime=audio.currentTime;eqAudio.playbackRate=audio.playbackRate;await eqAudio.play()}startEqualizerFrame()}catch(err){resetHeroEqualizer()}
+}
+audio.addEventListener("play",syncHeroEqualizer);audio.addEventListener("playing",syncHeroEqualizer);audio.addEventListener("pause",syncHeroEqualizer);audio.addEventListener("ended",syncHeroEqualizer);
+audio.addEventListener("seeked",()=>{if(eqAudio&&!document.hidden)eqAudio.currentTime=audio.currentTime});
+audio.addEventListener("ratechange",()=>{if(eqAudio)eqAudio.playbackRate=audio.playbackRate});
+audio.addEventListener("timeupdate",()=>{if(eqAudio&&!document.hidden&&Math.abs(eqAudio.currentTime-audio.currentTime)>.35)eqAudio.currentTime=audio.currentTime});
+document.addEventListener("visibilitychange",syncHeroEqualizer);
+window.addEventListener("pageshow",()=>requestAnimationFrame(syncHeroEqualizer));
+window.addEventListener("pagehide",()=>{stopEqualizerFrame();if(eqAudio)eqAudio.pause();resetHeroEqualizer()});
+window.addEventListener("focus",syncHeroEqualizer);
+
+// FIFFY v1.3.5.3 — automatic lyrics and expanded player.
+const playerBar=$("playerBar"),lyricsLines=$("lyricsLines");
+let parsedLyrics=[];
+function parseLRC(raw){
+  const text=String(raw||"");const out=[];let hasTime=false;
+  text.split(/\r?\n/).forEach(line=>{
+    const tags=[...line.matchAll(/\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\]/g)];
+    const lyric=line.replace(/\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]/g,"").trim();
+    if(!lyric)return;
+    if(tags.length){hasTime=true;tags.forEach(m=>out.push({time:Number(m[1])*60+Number(m[2])+Number((m[3]||"0").padEnd(2,"0").slice(0,2))/100,text:lyric}))}
+    else out.push({time:0,text:lyric});
+  });
+  return out.sort((a,b)=>a.time-b.time);
+}
+function renderLyrics(){
+  const track=tracks.find(t=>t.id===currentId);parsedLyrics=parseLRC(track?.lyrics||"");
+  const state=$("lyricsLookupState"),source=$("lyricsSource");
+  if(!track){state.textContent="MANUAL LYRICS";source.textContent="";lyricsLines.innerHTML='<span class="lyrics-empty">Pilih lagu untuk melihat lirik.</span>';return}
+  if(!parsedLyrics.length){
+    const messages={searching:"",not_found:"",error:"",rate_limited:"",instrumental:""};
+    state.textContent=track.lyricsStatus==="searching"?"SEARCHING…":"MANUAL LYRICS";
+    lyricsLines.innerHTML='<div class="lyrics-status">'+escapeHTML("Belum ada lirik. Tambahkan atau sinkronkan lirik secara manual.")+'</div>';source.textContent=track.lyricsProvider?"SOURCE · "+track.lyricsProvider:"Manual lyrics";return;
+  }
+  state.textContent=track.lyricsType==="synced"?"SYNCED LYRICS":"LYRICS";source.textContent=track.lyricsProvider?"SOURCE · "+track.lyricsProvider:"";
+  let active=-1;for(let i=0;i<parsedLyrics.length;i++){if(parsedLyrics[i].time<=audio.currentTime)active=i;else break}
+  if(track.lyricsType!=="synced"&&parsedLyrics.every(x=>x.time===0))active=0;
+  const start=Math.max(0,active-1),end=Math.min(parsedLyrics.length,Math.max(active+3,3));
+  lyricsLines.innerHTML=parsedLyrics.slice(start,end).map((line,i)=>`<div class="lyrics-line ${start+i===active?"active":""}">${escapeHTML(line.text)}</div>`).join("");
+  const current=lyricsLines.querySelector(".active");if(current)current.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function plainLyricsText(raw){return String(raw||"").split(/\r?\n/).map(line=>line.replace(/^\s*\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]\s*/,"").trim()).filter(Boolean).join("\n")}
+function openLyricsEditor(){
+  const track=tracks.find(t=>t.id===currentId);if(!track){notify("Pilih lagu dulu untuk menambahkan lirik.");return}
+  liveSyncSession=null;$("lyricsEditor").classList.remove("syncing");
+  $("autoSyncLyricsBtn").textContent="Sync saat diputar";$("lyricsSyncCount").textContent="0/0";$("lyricsSyncPreview").hidden=true;$("lyricsSyncPreview").innerHTML="";
+  $("lyricsInput").disabled=false;$("lyricsInput").value=plainLyricsText(track.lyrics||"");$("lyricsEditor").hidden=false;$("lyricsEditor").setAttribute("aria-hidden","false");$("lyricsEditHint").textContent="Tempel lirik per baris, lalu simpan atau sinkronkan saat lagu diputar.";$("lyricsInput").focus();
+}
+async function saveManualLyrics(){
+  const track=tracks.find(t=>t.id===currentId);if(!track)return;
+  const text=$("lyricsInput").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).join("\n");
+  if(!text){notify("Tempel lirik dulu sebelum disimpan.");return}
+  track.lyrics=text;track.lyricsType="plain";track.lyricsProvider="Manual";track.lyricsStatus="found";await save("tracks",track);
+  closeLyricsEditor();renderLyrics();notify("Lirik berhasil disimpan untuk lagu ini.");
+}
+let liveSyncSession=null;
+async function autoSyncManualLyrics(){
+  const track=tracks.find(t=>t.id===currentId);if(!track)return;
+  if(!liveSyncSession){
+    const lines=$("lyricsInput").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    if(!lines.length){notify("Tempel lirik per baris dulu.");return}
+    if(!Number.isFinite(audio.duration)&&!track.duration){notify("Durasi lagu belum terbaca. Putar lagu dulu.");return}
+    liveSyncSession={trackId:currentId,lines,times:[],started:false};
+    audio.currentTime=0;
+    try{await audio.play();liveSyncSession.started=true;}catch(err){liveSyncSession=null;notify("Tekan Play dulu, lalu mulai sinkronisasi lagi.");return}
+    $("lyricsSyncCount").textContent=`0/${lines.length}`;$("lyricsEditor").classList.add("syncing");$("lyricsInput").disabled=true;
+    $("lyricsSyncPreview").hidden=false;
+    const previewPages=[];
+    for(let start=0;start<lines.length;start+=3){
+      const pageLines=lines.slice(start,start+3);
+      previewPages.push(`<div class="lyrics-sync-page${start===0?" active":""}" data-sync-page="${Math.floor(start/3)}">${pageLines.map((line,j)=>`<div class="lyrics-sync-row${start===0&&j===0?" current":""}" data-sync-line="${start+j}">${escapeHTML(line)}</div>`).join("")}</div>`);
+    }
+    $("lyricsSyncPreview").innerHTML=previewPages.join("");
+    $("lyricsSyncPreview").scrollTop=0;
+    $("autoSyncLyricsBtn").textContent="Tandai Baris";
+    $("lyricsEditHint").textContent="Mulai dari 0. Tekan Tandai Baris saat baris pertama mulai dinyanyikan.";
+    notify("Sinkronisasi dimulai. Tandai setiap baris saat vokalnya mulai.");return;
+  }
+  if(liveSyncSession.trackId!==currentId){liveSyncSession=null;$("autoSyncLyricsBtn").textContent="Sync saat diputar";notify("Lagu berubah. Mulai sinkronisasi lagi.");return}
+  const session=liveSyncSession;
+  if(!session.started||audio.paused){notify("Putar lagu terlebih dahulu sebelum menandai baris.");return}
+  session.times.push(Math.max(0,audio.currentTime));
+  const next=session.times.length;
+  if(next<session.lines.length){
+    $("lyricsSyncCount").textContent=`${next}/${session.lines.length}`;
+    const preview=$("lyricsSyncPreview");
+    const marked=preview.querySelector(`[data-sync-line="${next-1}"]`);
+    if(marked){marked.classList.remove("current");marked.classList.add("marked");}
+    if(next<session.lines.length){
+      const pageIndex=Math.floor(next/3);
+      if(next%3===0){
+        preview.querySelectorAll(".lyrics-sync-page").forEach(page=>page.classList.toggle("active",Number(page.dataset.syncPage)===pageIndex));
+      }
+      const nextRow=preview.querySelector(`[data-sync-line="${next}"]`);
+      if(nextRow)nextRow.classList.add("current");
+    }
+    $("lyricsEditHint").textContent=`Baris ${next} ditandai pada ${formatTime(session.times[next-1])}. Lanjutkan ke baris berikutnya.`;
+    return;
+  }
+  const lrc=session.lines.map((line,i)=>{const t=session.times[i],mins=Math.floor(t/60),secs=(t%60).toFixed(2).padStart(5,"0");return `[${String(mins).padStart(2,"0")}:${secs}]${line}`}).join("\n");
+  track.lyrics=lrc;track.lyricsType="synced";track.lyricsProvider="Manual · Sync saat diputar";track.lyricsStatus="found";
+  await save("tracks",track);liveSyncSession=null;
+  $("lyricsSyncCount").textContent=`${session.lines.length}/${session.lines.length}`;$("lyricsEditHint").textContent="Sinkronisasi selesai. Lirik mengikuti waktu yang lu tandai.";
+  closeLyricsEditor();renderLyrics();notify("Sinkronisasi selesai dan lirik berhasil disimpan.");
+}
+function closeLyricsEditor(){$("lyricsEditor").hidden=true;$("lyricsEditor").setAttribute("aria-hidden","true");$("lyricsEditor").classList.remove("syncing");$("lyricsInput").disabled=false;}
+$("editLyricsBtn").addEventListener("click",openLyricsEditor);
+$("closeLyricsEditor").addEventListener("click",()=>{if(liveSyncSession){notify("Selesaikan sinkronisasi atau lanjutkan menandai lirik dulu.");return}closeLyricsEditor()});
+$("saveLyricsBtn").addEventListener("click",saveManualLyrics);
+$("autoSyncLyricsBtn").addEventListener("click",autoSyncManualLyrics);
+function toggleExpandedPlayer(){
+  const opening=!playerBar.classList.contains("expanded");
+  const before=playerBar.getBoundingClientRect();
+  const innerBefore=new Map([...playerBar.children].map(el=>[el,el.getBoundingClientRect()]));
+  const beforeRadius=getComputedStyle(playerBar).borderRadius;
+  const vw=window.innerWidth,vh=window.innerHeight;
+  const anchorX=(before.left+before.width/2)<vw/2?"left":"right";
+  const anchorY=(before.top+before.height/2)<vh/2?"top":"bottom";
+  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches||document.body.classList.contains("quality-low");
+
+  // Stop an interrupted morph cleanly before measuring the next state.
+  (playerBar._morphAnimations||[]).forEach(a=>a.cancel());
+  playerBar._morphAnimations=[];
+  playerBar.style.transition="none";
+  playerBar.style.transform="none";
+  playerBar.style.left="0px";playerBar.style.top="0px";
+  playerBar.style.right="auto";playerBar.style.bottom="auto";
+  playerBar.style.width="";playerBar.style.height="";
+  playerBar.classList.toggle("expanded",opening);
+
+  // Measure the true target layout first; do not constrain it to the old size.
+  const naturalTarget=playerBar.getBoundingClientRect();
+  const targetW=naturalTarget.width,targetH=naturalTarget.height;
+  const rawLeft=anchorX==="left"?before.left:before.right-targetW;
+  const rawTop=anchorY==="top"?before.top:before.bottom-targetH;
+  const safeLeft=Math.max(8,Math.min(vw-targetW-8,rawLeft));
+  const safeTop=Math.max(8,Math.min(vh-targetH-8,rawTop));
+  playerBar.style.left=safeLeft+"px";playerBar.style.top=safeTop+"px";
+  const targetRect=playerBar.getBoundingClientRect();
+  const afterRadius=getComputedStyle(playerBar).borderRadius;
+
+  if(!reduceMotion&&playerBar.animate){
+    const duration=680,easing="cubic-bezier(.22,.78,.22,1)";
+    // Animate real box geometry (not scaleX/scaleY), so controls and text
+    // never get stretched with the outer glass panel.
+    playerBar.style.left=before.left+"px";playerBar.style.top=before.top+"px";
+    playerBar.style.width=before.width+"px";playerBar.style.height=before.height+"px";
+    const innerAtStart=new Map([...playerBar.children].map(el=>[el,el.getBoundingClientRect()]));
+    const shell=playerBar.animate([
+      {left:before.left+"px",top:before.top+"px",width:before.width+"px",height:before.height+"px",borderRadius:beforeRadius},
+      {left:safeLeft+"px",top:safeTop+"px",width:targetRect.width+"px",height:targetRect.height+"px",borderRadius:afterRadius}
+    ],{duration,easing,fill:"both"});
+    playerBar._morphAnimations.push(shell);
+
+    // Each content group glides from its old position to the new grid cell.
+    // Uniform scale keeps logos, labels and buttons' proportions intact.
+    innerAtStart.forEach((after,el)=>{
+      const old=innerBefore.get(el);
+      if(!old||old.width<1||old.height<1||after.width<1||after.height<1)return;
+      const dx=old.left-after.left,dy=old.top-after.top;
+      const ratioW=old.width/after.width,ratioH=old.height/after.height;
+      const uniform=Math.max(.72,Math.min(1.28,Math.sqrt(Math.max(.01,ratioW*ratioH))));
+      const item=el.animate([
+        {transform:`translate(${dx}px,${dy}px) scale(${uniform})`,transformOrigin:"top left"},
+        {transform:"translate(0,0) scale(1)",transformOrigin:"top left"}
+      ],{duration,easing,fill:"both"});
+      playerBar._morphAnimations.push(item);
+      item.onfinish=()=>item.cancel();
+    });
+    shell.onfinish=()=>{
+      playerBar.style.left=safeLeft+"px";playerBar.style.top=safeTop+"px";
+      playerBar.style.right="auto";playerBar.style.bottom="auto";
+      playerBar.style.width="";playerBar.style.height="";
+      shell.cancel();playerBar.style.transition="";
+      playerBar._morphAnimations=[];
+    };
+  }else{
+    playerBar.style.left=safeLeft+"px";playerBar.style.top=safeTop+"px";
+    playerBar.style.right="auto";playerBar.style.bottom="auto";
+    playerBar.style.width="";playerBar.style.height="";playerBar.style.transition="";
+  }
+  playerBar.setAttribute("aria-label",opening?"Pemutar diperluas":"Pemutar ringkas");
+  if(opening)renderLyrics();
+}
+playerBar.addEventListener("dblclick",e=>{
+  if(e.target.closest("button,input,textarea,a,.lyrics-lines"))return;
+  e.preventDefault();toggleExpandedPlayer();
+});
+audio.addEventListener("timeupdate",()=>{if(playerBar.classList.contains("expanded"))renderLyrics()});
+function nextTrack(){if(!queue.length)return;if(shuffle&&queue.length>1){let n;do{n=Math.floor(Math.random()*queue.length)}while(n===queueIndex);queueIndex=n}else if(queueIndex<queue.length-1)queueIndex++;else if(repeat==="all")queueIndex=0;else{audio.pause();audio.currentTime=0;return}playTrack(queue[queueIndex],queue)}
+function previousTrack(){if(audio.currentTime>3){audio.currentTime=0;return}if(!queue.length)return;queueIndex=queueIndex>0?queueIndex-1:(repeat==="all"?queue.length-1:0);playTrack(queue[queueIndex],queue)}
+audio.addEventListener("ended",()=>{if(repeat==="one"){audio.currentTime=0;audio.play();return}nextTrack()});
+$("playBtn").onclick=togglePlay;$("nextBtn").onclick=nextTrack;$("prevBtn").onclick=previousTrack;
+$("shuffleBtn").onclick=()=>{shuffle=!shuffle;$("shuffleBtn").classList.toggle("active",shuffle);notify(shuffle?"Putar acak aktif":"Putar acak nonaktif")};
+$("repeatBtn").onclick=()=>{repeat=repeat==="all"?"one":repeat==="one"?"off":"all";$("repeatBtn").classList.toggle("active",repeat!=="off");$("repeatBtn").title=repeat==="one"?"Ulangi satu lagu":repeat==="all"?"Ulangi semua":"Ulangi mati";notify(repeat==="one"?"Ulangi satu lagu":repeat==="all"?"Ulangi semua lagu":"Ulangi nonaktif")};
+$("volume").oninput=e=>audio.volume=Number(e.target.value);audio.volume=.8;
+audio.addEventListener("timeupdate",()=>{const d=audio.duration||0;$("currentTime").textContent=formatTime(audio.currentTime);$("duration").textContent=formatTime(d);$("progress").value=d?audio.currentTime/d*1000:0});
+$("progress").oninput=e=>{if(audio.duration)audio.currentTime=Number(e.target.value)/1000*audio.duration};
+async function toggleFavorite(id){const t=tracks.find(x=>x.id===id);if(!t)return;t.favorite=!t.favorite;await save("tracks",t);render()}
+async function deleteTrack(id){const t=tracks.find(x=>x.id===id);if(!t)return;if(!confirm('Hapus lagu "'+t.name+'" dari FIFFY?'))return;if(currentId===id){audio.pause();audio.removeAttribute("src");audio.load();if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=null;currentId=null;$("nowTitle").textContent="Belum ada lagu diputar";$("nowArtist").textContent="Pilih lagu dari koleksimu";$("playIcon").innerHTML='<path d="M8 5v14l11-7z"/>'}await remove("tracks",id);tracks=tracks.filter(x=>x.id!==id);queue=queue.filter(x=>x!==id);queueIndex=queue.indexOf(currentId);render();notify("Lagu berhasil dihapus.")}
+function openPlaylistDialog(title,hint,body){$("playlistDialogTitle").textContent=title;$("playlistDialogHint").textContent=hint;$("playlistDialogBody").innerHTML=body;const overlay=$("playlistOverlay");overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+function closePlaylistDialog(){const overlay=$("playlistOverlay");overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+$("playlistClose").addEventListener("click",closePlaylistDialog);
+$("playlistOverlay").addEventListener("click",e=>{if(e.target===$("playlistOverlay"))closePlaylistDialog()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("playlistOverlay").classList.contains("open"))closePlaylistDialog()});
+async function addToCategory(id){const t=tracks.find(x=>x.id===id);if(!t)return;if(!categories.length){notify("Buat playlist terlebih dahulu.");openCreatePlaylist();return}const options=categories.map((c,i)=>`<button class="playlist-option" style="animation-delay:${i*45}ms" data-pick-playlist="${escapeHTML(c.id)}"><span class="playlist-folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h7l2 2h9v11H3z"/></svg></span><span class="playlist-option-copy"><strong>${escapeHTML(c.name)}</strong><small>${(t.categories||[]).includes(c.id)?"Sudah ada di playlist ini":"Tambahkan lagu ke playlist ini"}</small></span><span class="playlist-arrow">›</span></button>`).join("");openPlaylistDialog("Pilih playlist","Mau masukin “"+t.name+"” ke playlist yang mana?",`<div class="playlist-options">${options}</div>`);$("playlistDialogBody").querySelectorAll("[data-pick-playlist]").forEach(btn=>btn.addEventListener("click",async()=>{const c=categories.find(x=>x.id===btn.dataset.pickPlaylist);if(!c)return;t.categories=t.categories||[];if(t.categories.includes(c.id)){closePlaylistDialog();notify("Lagu ini sudah ada di playlist "+c.name+".");return}t.categories.push(c.id);await save("tracks",t);closePlaylistDialog();render();notify("Lagu ditambahkan ke playlist "+c.name+".")}));}
+async function removeFromPlaylist(id){const t=tracks.find(x=>x.id===id),c=categories.find(x=>x.id===activeCategory);if(!t||!c)return;t.categories=(t.categories||[]).filter(x=>x!==c.id);await save("tracks",t);render();notify('“'+t.name+'” dihapus dari playlist '+c.name+'.')}
+function moveToPlaylist(id){const t=tracks.find(x=>x.id===id),from=categories.find(x=>x.id===activeCategory);if(!t||!from)return;const destinations=categories.filter(c=>c.id!==from.id);if(!destinations.length){notify("Belum ada playlist lain untuk tujuan pemindahan.");return}const options=destinations.map((c,i)=>`<button class="playlist-option" style="animation-delay:${i*45}ms" data-move-to="${escapeHTML(c.id)}"><span class="playlist-folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h7l2 2h9v11H3z"/></svg></span><span class="playlist-option-copy"><strong>${escapeHTML(c.name)}</strong><small>${(t.categories||[]).includes(c.id)?"Lagu sudah ada di playlist ini":"Pindahkan lagu ke sini"}</small></span><span class="playlist-arrow">›</span></button>`).join("");openPlaylistDialog("Pindahkan lagu","Pilih playlist tujuan untuk “"+t.name+"”. Lagu akan keluar dari playlist "+from.name+".",`<div class="playlist-options">${options}</div>`);$("playlistDialogBody").querySelectorAll("[data-move-to]").forEach(btn=>btn.addEventListener("click",async()=>{const dest=categories.find(c=>c.id===btn.dataset.moveTo);if(!dest)return;t.categories=t.categories||[];if(t.categories.includes(dest.id)){closePlaylistDialog();notify("Lagu sudah ada di playlist "+dest.name+".");return}t.categories=t.categories.filter(x=>x!==from.id);t.categories.push(dest.id);await save("tracks",t);activeCategory=dest.id;currentView="all";closePlaylistDialog();render();notify("Lagu dipindahkan ke playlist "+dest.name+".")}))}
+function openCreatePlaylist(){openPlaylistDialog("Buat playlist baru","Beri nama untuk koleksi musik barumu.",`<form id="createPlaylistForm"><input class="playlist-name-input" id="newPlaylistName" maxlength="45" placeholder="Contoh: Chill, Favorit, Road Trip" autocomplete="off" required><div class="playlist-dialog-actions"><button class="playlist-action" type="button" id="cancelPlaylistCreate">Batal</button><button class="playlist-action primary-action" type="submit">＋ Buat Playlist</button></div></form>`);const input=$("newPlaylistName");$("cancelPlaylistCreate").onclick=closePlaylistDialog;$("createPlaylistForm").addEventListener("submit",async e=>{e.preventDefault();const name=input.value.trim();if(!name){input.focus();return}if(categories.some(c=>c.name.toLowerCase()===name.toLowerCase())){notify("Nama playlist itu sudah dipakai.");input.focus();return}const c={id:uid(),name};await save("categories",c);categories.push(c);activeCategory=c.id;currentView="all";closePlaylistDialog();render();notify("Playlist berhasil dibuat.")});setTimeout(()=>input.focus(),100)}
+function openUpdateInfo(){openPlaylistDialog("FIFFY v1.3.5.3 — Update","Pembaruan player, sinkronisasi lirik manual, equalizer, dan perbaikan bug.",`<div class="update-version">✦ FIFFY VERSION 1.3.5.3 <span>•</span> UPDATE</div><p class="update-intro">FIFFY v1.3.5.3 membawa penyempurnaan pengalaman mendengarkan musik, pengelolaan lirik, dan stabilitas antarmuka.</p><div class="update-list"><article class="update-item"><div class="update-icon">♫</div><div><strong>Manual Lyrics & Sync</strong><p>Tambahkan lirik sendiri, lalu sinkronkan setiap baris saat lagu diputar menggunakan tombol Tandai Baris. Lirik tersimpan pada lagu terkait.</p></div></article><article class="update-item"><div class="update-icon">▣</div><div><strong>Expanded Music Player</strong><p>Player ringkas dapat diperluas untuk menampilkan informasi lagu dan lirik dalam satu panel, tanpa mengambil alih seluruh layar.</p></div></article><article class="update-item"><div class="update-icon">〰</div><div><strong>Equalizer Response</strong><p>Equalizer menyesuaikan sensitivitas terhadap tingkat audio setiap lagu. Lagu dengan volume tinggi tidak lagi membuat semua bar terus berada di posisi maksimum, sehingga gerakan naik-turun tetap terlihat.</p></div></article><article class="update-item"><div class="update-icon">✧</div><div><strong>Liquid Glass & Player Morph</strong><p>Penyempurnaan transisi player saat membesar dan mengecil, termasuk perpindahan elemen di dalam player agar tetap proporsional.</p></div></article><article class="update-item"><div class="update-icon">⚙</div><div><strong>Bug Fixes</strong><p>Memperbaiki equalizer yang sebelumnya terlalu sering mentok pada lagu bervolume tinggi. Memperbaiki deteksi double-tap di Safari iPad agar Expanded Music Player dapat dibuka dan ditutup dengan dua ketukan. Penyempurnaan interaksi serta stabilitas antarmuka.</p></div></article><article class="update-item"><div class="update-icon">▤</div><div><strong>Library & Backup</strong><p>Penyimpanan koleksi tetap menggunakan database FIFFY yang sudah ada. Backup dan Restore tetap tersedia untuk membantu menjaga data musik.</p></div></article></div>`)}
+function createCategory(){openCreatePlaylist()}
+async function deleteCategory(id){const c=categories.find(x=>x.id===id);if(!c)return;openPlaylistDialog("Hapus playlist?","Apakah Anda yakin ingin menghapus playlist “"+c.name+"”? Lagu di dalamnya tidak akan ikut terhapus.",`<div class="playlist-dialog-actions"><button class="playlist-action" type="button" id="cancelPlaylistDelete">Enggak</button><button class="playlist-action danger-action" type="button" id="confirmPlaylistDelete">Iya, hapus</button></div>`);$("cancelPlaylistDelete").onclick=closePlaylistDialog;$("confirmPlaylistDelete").onclick=async()=>{const stillExists=categories.find(x=>x.id===id);if(!stillExists){closePlaylistDialog();return}await remove("categories",id);categories=categories.filter(x=>x.id!==id);for(const t of tracks){t.categories=(t.categories||[]).filter(x=>x!==id);await save("tracks",t)}if(activeCategory===id)activeCategory=null;closePlaylistDialog();render();notify("Playlist berhasil dihapus.")}}
+$("addCategoryNav").onclick=createCategory;
+$("updateInfoNav").onclick=openUpdateInfo;
+document.addEventListener("click",e=>{if(e.target.closest("#settingsNav")){e.preventDefault();openSettings();return}const more=e.target.closest("[data-more]");if(more){const id=more.dataset.more;const menu=document.querySelector(`[data-menu="${CSS.escape(id)}"]`);const willOpen=menu&&!menu.classList.contains("open");document.querySelectorAll(".track-menu.open").forEach(m=>m.classList.remove("open"));document.querySelectorAll(".track.menu-active").forEach(row=>row.classList.remove("menu-active"));if(willOpen){menu.classList.add("open");more.closest(".track")?.classList.add("menu-active")}return}const action=e.target.closest("[data-action]");if(action){const id=action.dataset.id,act=action.dataset.action;document.querySelectorAll(".track-menu.open").forEach(m=>m.classList.remove("open"));if(act==="favorite")toggleFavorite(id);if(act==="playlist")addToCategory(id);if(act==="move-playlist")moveToPlaylist(id);if(act==="remove-playlist")removeFromPlaylist(id);if(act==="delete-track")deleteTrack(id);return}const delPlaylist=e.target.closest("[data-delete-playlist]");if(delPlaylist){deleteCategory(delPlaylist.dataset.deletePlaylist);return}if(!e.target.closest(".track-menu-wrap")){document.querySelectorAll(".track-menu.open").forEach(m=>m.classList.remove("open"));document.querySelectorAll(".track.menu-active").forEach(row=>row.classList.remove("menu-active"))}const view=e.target.closest("[data-view]");if(view){currentView=view.dataset.view;activeCategory=null;render()}const cat=e.target.closest("[data-category]");if(cat){activeCategory=cat.dataset.category;currentView="all";render()}const chip=e.target.closest("[data-chip]");if(chip){activeCategory=chip.dataset.chip||null;currentView="all";render()}const play=e.target.closest("[data-play]");if(play){const id=play.dataset.play;if(currentId===id&&!audio.paused)audio.pause();else playTrack(id)}const fav=e.target.closest("[data-fav]");if(fav)toggleFavorite(fav.dataset.fav);const add=e.target.closest("[data-addcat]");if(add)addToCategory(add.dataset.addcat);});
+$("search").addEventListener("input",renderTracks);
+$("categoryNav").addEventListener("contextmenu",e=>{const b=e.target.closest("[data-category]");if(!b)return;e.preventDefault();deleteCategory(b.dataset.category)});
+async function backup(){notify("Menyiapkan backup...");const data={app:"FIFFY",version:"1.3.5.3",created:new Date().toISOString(),categories,tracks:tracks.map(t=>({id:t.id,name:t.name,fileName:t.fileName,size:t.size,favorite:t.favorite,categories:t.categories,added:t.added,artist:t.artist||"",album:t.album||"",duration:t.duration||null,lyrics:t.lyrics||"",lyricsType:t.lyricsType||"",lyricsProvider:t.lyricsProvider||"",lyricsStatus:t.lyricsStatus||"",coverMime:t.coverBlob?.type||"",coverData:null,audioData:null}))};for(let i=0;i<tracks.length;i++){data.tracks[i].audioData=await blobToBase64(tracks[i].blob);data.tracks[i].mime=tracks[i].blob.type;if(tracks[i].coverBlob)data.tracks[i].coverData=await blobToBase64(tracks[i].coverBlob)}const blob=new Blob([JSON.stringify(data)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="FIFFY-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify("Backup berhasil dibuat.")}
+function blobToBase64(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(",")[1]);r.onerror=reject;r.readAsDataURL(blob)})}
+function base64ToBlob(data,mime){const raw=atob(data),arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);return new Blob([arr],{type:mime||"audio/mpeg"})}
+$("backupBtn").onclick=backup;$("backupCard").onclick=backup;$("restoreBtn").onclick=()=>$("restoreInput").click();
+$("restoreInput").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.app!=="FIFFY"||!Array.isArray(data.tracks))throw new Error("Backup tidak valid");if(!confirm("Pulihkan backup FIFFY? Lagu dengan ID sama akan diperbarui."))return;for(const c of data.categories||[])await save("categories",c);for(const t of data.tracks){if(!t.audioData)continue;const restored={id:t.id,name:t.name,fileName:t.fileName,size:t.size,favorite:!!t.favorite,categories:t.categories||[],added:t.added||Date.now(),artist:t.artist||"",album:t.album||"",duration:t.duration||null,lyrics:t.lyrics||"",lyricsType:t.lyricsType||"",lyricsProvider:t.lyricsProvider||"",lyricsStatus:t.lyricsStatus||"",coverBlob:t.coverData?base64ToBlob(t.coverData,t.coverMime||"image/jpeg"):null,blob:base64ToBlob(t.audioData,t.mime)};await save("tracks",restored)}await loadData();render();notify("Backup berhasil dipulihkan.")}catch(err){notify("File backup tidak valid.")}e.target.value=""};
+
+// Local glass refraction: only the exact panel under the pointer reacts.
+document.querySelectorAll(".glass").forEach(el=>{
+  el.addEventListener("pointermove",e=>{
+    if(document.body.classList.contains("quality-low")||document.body.classList.contains("quality-high"))return;
+    const r=el.getBoundingClientRect();
+    el.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+    el.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
+    el.classList.add("is-lit");
+  },{passive:true});
+  el.addEventListener("pointerleave",()=>el.classList.remove("is-lit"),{passive:true});
+});
+const fiffyPlayer=document.querySelector(".player");
+if(fiffyPlayer){
+  const updatePlayerGlow=e=>{
+    if(document.body.classList.contains("quality-low")||document.body.classList.contains("quality-high"))return;
+    const r=fiffyPlayer.getBoundingClientRect();
+    const x=Math.max(0,Math.min(100,(e.clientX-r.left)/Math.max(1,r.width)*100));
+    const y=Math.max(0,Math.min(100,(e.clientY-r.top)/Math.max(1,r.height)*100));
+    fiffyPlayer.style.setProperty("--player-glow-x",x+"%");
+    fiffyPlayer.style.setProperty("--player-glow-y",y+"%");
+    fiffyPlayer.classList.add("player-glow-active");
+  };
+  fiffyPlayer.addEventListener("pointermove",updatePlayerGlow,{passive:true});
+  fiffyPlayer.addEventListener("pointerleave",()=>{
+    if(!fiffyPlayer.classList.contains("liquid-dragging")){
+      fiffyPlayer.style.removeProperty("--player-glow-x");
+      fiffyPlayer.style.removeProperty("--player-glow-y");
+      fiffyPlayer.classList.remove("player-glow-active");
+    }
+  },{passive:true});
+}
+/* FIFFY v1.3 — EASY PLAYER DRAG + LIQUID PROXIMITY RESPONSE */
+(()=>{
+ const playerSelector=".player";
+ const reactiveSelector=".hero,.nav,.quick-card,.track,.chip";
+ let active=null,pressTimer=null,armed=false,raf=0,lastPoint=null;
+ let lastPlayerTap=null;
+ let attracted=new Set();
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+
+ function getPlayerRoot(target){
+   if(!(target instanceof Element))return null;
+   const root=target.closest(playerSelector);
+   if(!root)return null;
+   // Keep actual playback buttons and sliders clickable, but allow grabbing
+   // the artwork/title/empty areas of the player as well.
+   if(target.closest("button,input,select,textarea,.lyrics-lines"))return null;
+   return root;
+ }
+ function clearPress(){if(pressTimer){clearTimeout(pressTimer);pressTimer=null}}
+ function clearAttraction(withSettle=true){
+   attracted.forEach(el=>{
+     el.classList.remove("liquid-attracted");
+     el.style.removeProperty("--liquid-sx");
+     el.style.removeProperty("--liquid-sy");
+     el.style.removeProperty("--liquid-origin-x");
+     el.style.removeProperty("--liquid-origin-y");
+     el.style.removeProperty("--mx");el.style.removeProperty("--my");
+     el.classList.remove("is-lit");
+     if(withSettle){
+       el.classList.remove("liquid-settle");
+       void el.offsetWidth;
+       el.classList.add("liquid-settle");
+       setTimeout(()=>el.classList.remove("liquid-settle"),260);
+     }
+   });
+   attracted.clear();
+ }
+ function updateNearby(x,y){
+   const next=new Set();
+   document.querySelectorAll(reactiveSelector).forEach(el=>{
+     if(!el.isConnected || el.closest(".player"))return;
+     const r=el.getBoundingClientRect();
+     const nx=clamp(x,r.left,r.right),ny=clamp(y,r.top,r.bottom);
+     const dx=x-nx,dy=y-ny,dist=Math.hypot(dx,dy);
+     const range=132;
+     if(dist>=range)return;
+     const power=1-dist/range;
+     const cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2;
+     const vx=x-cx,vy=y-cy;
+     // Stretch toward the passing capsule, without translating the menu/card.
+     const horizontal=Math.abs(vx)>=Math.abs(vy);
+     const sx=horizontal?1+power*.055:1-power*.028;
+     const sy=horizontal?1-power*.028:1+power*.055;
+     const ox=clamp((x-r.left)/Math.max(1,r.width)*100,0,100);
+     const oy=clamp((y-r.top)/Math.max(1,r.height)*100,0,100);
+     el.style.setProperty("--mx",ox+"%");
+     el.style.setProperty("--my",oy+"%");
+     const directlyUnderPointer = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+     if(directlyUnderPointer) el.classList.add("is-lit");
+     else el.classList.remove("is-lit");
+     el.style.setProperty("--liquid-sx",sx.toFixed(3));
+     el.style.setProperty("--liquid-sy",sy.toFixed(3));
+     el.style.setProperty("--liquid-origin-x",ox+"%");
+     el.style.setProperty("--liquid-origin-y",oy+"%");
+     el.classList.add("liquid-attracted");
+     next.add(el);
+   });
+   attracted.forEach(el=>{if(!next.has(el)){
+     el.classList.remove("liquid-attracted");
+     el.style.removeProperty("--liquid-sx");el.style.removeProperty("--liquid-sy");
+     el.style.removeProperty("--liquid-origin-x");el.style.removeProperty("--liquid-origin-y");
+     el.style.removeProperty("--mx");el.style.removeProperty("--my");
+     el.classList.remove("is-lit");
+     el.classList.add("liquid-settle");setTimeout(()=>el.classList.remove("liquid-settle"),260);
+   }});
+   attracted=next;
+ }
+ function scheduleNearby(x,y){lastPoint={x,y};if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(lastPoint)updateNearby(lastPoint.x,lastPoint.y)})}
+ function down(e){
+   if(e.button!==undefined&&e.button!==0)return;
+   const el=getPlayerRoot(e.target);if(!el)return;
+   if(e.target.closest("button,input,textarea,a,.lyrics-lines"))return;
+   clearPress();clearAttraction(false);armed=false;
+   const r=el.getBoundingClientRect();
+   active={el,id:e.pointerId,startX:e.clientX,startY:e.clientY,startLeft:r.left,startTop:r.top,dragging:false};
+   el.classList.add("liquid-pressing");
+   // Drag becomes available after a deliberate 0.5-second hold; ordinary taps/double-clicks stay responsive.
+   pressTimer=setTimeout(()=>{if(active){armed=true;el.classList.add("drag-ready");}},500);
+   try{el.setPointerCapture(e.pointerId)}catch(_e){}
+ }
+ function move(e){
+   if(!active||active.id!==e.pointerId)return;
+   if(document.body.classList.contains("quality-low")){clearAttraction(false);return;}
+   const a=active,el=a.el,dx=e.clientX-a.startX,dy=e.clientY-a.startY,dist=Math.hypot(dx,dy);
+   if(!armed){if(dist>10){clearPress();el.classList.remove("drag-ready");}return}
+   if(!a.dragging){if(dist<4)return;a.dragging=true;clearPress();document.body.classList.add("fiffy-player-moving");
+     const r=el.getBoundingClientRect();
+     el.classList.remove("liquid-pressing","drag-ready");el.classList.add("liquid-dragging");
+     el.style.left=r.left+"px";el.style.top=r.top+"px";el.style.right="auto";el.style.bottom="auto";el.style.transform="none";
+   }
+   const maxLeft=Math.max(8,innerWidth-el.offsetWidth-8),maxTop=Math.max(8,innerHeight-el.offsetHeight-8);
+   const left=clamp(a.startLeft+dx,8,maxLeft),top=clamp(a.startTop+dy,8,maxTop);
+   el.style.left=left+"px";el.style.top=top+"px";
+   const pr=el.getBoundingClientRect();
+   el.style.setProperty("--player-glow-x",((e.clientX-pr.left)/Math.max(1,pr.width)*100)+"%");
+   el.style.setProperty("--player-glow-y",((e.clientY-pr.top)/Math.max(1,pr.height)*100)+"%");
+   scheduleNearby(e.clientX,e.clientY);
+ }
+ function up(e){
+   if(!active||active.id!==e.pointerId)return;
+   clearPress();const a=active,el=a.el;active=null;
+   el.classList.remove("liquid-pressing","drag-ready");
+   if(a.dragging){document.body.classList.remove("fiffy-player-moving");el.classList.remove("liquid-dragging");
+     const under=document.elementFromPoint(e.clientX,e.clientY);
+     if(!under||!under.closest(".player")){el.classList.remove("player-glow-active");el.style.removeProperty("--player-glow-x");el.style.removeProperty("--player-glow-y");}
+     if(!document.body.classList.contains("quality-low")){el.classList.add("liquid-release-dragged");setTimeout(()=>el.classList.remove("liquid-release-dragged"),360)}}
+   else if(el.matches(".player")){
+     el.classList.remove("drag-ready");
+     if(!document.body.classList.contains("quality-low")){el.classList.add("liquid-player-settle");setTimeout(()=>el.classList.remove("liquid-player-settle"),260)}
+     // iPad Safari may not dispatch dblclick for touch input. Detect two
+     // deliberate taps on the player surface using pointerup timestamps.
+     const now=performance.now();
+     const sameSurface=lastPlayerTap&&lastPlayerTap.el===el&&
+       now-lastPlayerTap.time<420&&
+       Math.hypot(e.clientX-lastPlayerTap.x,e.clientY-lastPlayerTap.y)<36;
+     if(sameSurface){
+       lastPlayerTap=null;
+       e.preventDefault();
+       if(typeof toggleExpandedPlayer==="function")toggleExpandedPlayer();
+     }else{
+       lastPlayerTap={el,time:now,x:e.clientX,y:e.clientY};
+     }
+   }
+   clearAttraction(true);lastPoint=null;
+ }
+ document.addEventListener("pointerdown",down,{passive:true});
+ document.addEventListener("pointermove",move,{passive:true});
+ document.addEventListener("pointerup",up,{passive:true});
+ document.addEventListener("pointercancel",up,{passive:true});
+ addEventListener("blur",()=>{document.body.classList.remove("fiffy-player-moving");clearPress();if(active){active.el.classList.remove("liquid-pressing","liquid-dragging","drag-ready");active=null}clearAttraction(false);lastPoint=null});
+})();
+
+// ===== FIFFY v1.4 · local display preferences (separate from music database) =====
+const FIFFY_SETTINGS_KEY="FIFFY_V14_SETTINGS";
+const qualityDescriptions={low:"Simple Mode: tanpa animasi dan efek visual berat.",medium:"Basic Motion: blur dan animasi ringan seperti tampilan standar.",high:"Liquid Glass: refraksi, refleksi, dan gerakan fluid.",extreme:"Ultra Liquid Glass: kaca lebih bening, refleksi dinamis, dan efek paling lengkap."};
+let fiffySettings={quality:"medium",beatReactive:false,wallpaper:""};
+function readFiffySettings(){try{const saved=JSON.parse(localStorage.getItem(FIFFY_SETTINGS_KEY)||"{}");fiffySettings={...fiffySettings,...saved};if(!["low","medium","high","extreme"].includes(fiffySettings.quality))fiffySettings.quality="medium";if(typeof fiffySettings.wallpaper!=="string")fiffySettings.wallpaper="";}catch(e){fiffySettings={quality:"medium",beatReactive:false,wallpaper:""}}}
+function persistFiffySettings(){try{localStorage.setItem(FIFFY_SETTINGS_KEY,JSON.stringify(fiffySettings));}catch(e){notify("Pengaturan tidak dapat disimpan. Coba gunakan gambar background yang lebih kecil.")}}
+function applyFiffySettings(){document.body.classList.remove("quality-low","quality-medium","quality-high","quality-extreme");document.body.classList.add("quality-"+fiffySettings.quality);document.body.classList.toggle("beat-glass-on",!!fiffySettings.beatReactive&&fiffySettings.quality==="extreme");if(fiffySettings.wallpaper){document.body.classList.add("custom-wallpaper");document.body.style.setProperty("--fiffy-wallpaper",`url("${fiffySettings.wallpaper}")`)}else{document.body.classList.remove("custom-wallpaper");document.body.style.removeProperty("--fiffy-wallpaper")}document.querySelectorAll("[data-quality]").forEach(b=>{const active=b.dataset.quality===fiffySettings.quality;b.classList.toggle("selected",active);b.setAttribute("aria-pressed",String(active))});const toggle=$("beatReactiveToggle");if(toggle){toggle.checked=!!fiffySettings.beatReactive;toggle.disabled=fiffySettings.quality!=="extreme"}const status=$("backgroundStatus");if(status)status.textContent=fiffySettings.wallpaper?"Background kustom sedang digunakan.":"Background default FIFFY sedang digunakan.";const desc=$("qualityDescription");if(desc)desc.textContent=qualityDescriptions[fiffySettings.quality]}
+function openSettings(){const o=$("settingsOverlay");o.hidden=false;o.style.setProperty("display","grid","important");o.style.setProperty("visibility","visible","important");o.style.setProperty("pointer-events","auto","important");o.setAttribute("aria-hidden","false");applyFiffySettings();document.body.style.overflow="hidden"}
+function closeSettings(){const o=$("settingsOverlay");o.hidden=true;o.style.setProperty("display","none","important");o.style.setProperty("visibility","hidden","important");o.style.setProperty("pointer-events","none","important");o.setAttribute("aria-hidden","true");document.body.style.overflow=""}
+// Always start closed. Settings is only opened from the main-menu navigation item.
+closeSettings();
+$("settingsNav").addEventListener("pointerup",e=>{e.preventDefault();e.stopPropagation();openSettings()});
+$("settingsNav").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();openSettings()});
+// Handle the close action at document capture phase, before any UI layer can swallow it.
+document.addEventListener("pointerup",e=>{if($("settingsOverlay").hidden)return;const t=e.target;const close=t&&t.closest&&t.closest("#closeSettings, #settingsDone");if(close){e.preventDefault();e.stopImmediatePropagation();closeSettings()}},true);
+document.addEventListener("click",e=>{if($("settingsOverlay").hidden)return;const t=e.target;const close=t&&t.closest&&t.closest("#closeSettings, #settingsDone");if(close){e.preventDefault();e.stopImmediatePropagation();closeSettings()}},true);
+$("settingsOverlay").addEventListener("click",e=>{if(e.target===$("settingsOverlay"))closeSettings()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("settingsOverlay").hidden)closeSettings()});
+document.querySelectorAll("[data-quality]").forEach(b=>b.addEventListener("click",()=>{fiffySettings.quality=b.dataset.quality;if(fiffySettings.quality!=="extreme")fiffySettings.beatReactive=false;persistFiffySettings();applyFiffySettings();notify("Graphics Quality: "+b.dataset.quality.toUpperCase())}));
+$("beatReactiveToggle").addEventListener("change",e=>{if(fiffySettings.quality!=="extreme"){e.target.checked=false;return}fiffySettings.beatReactive=e.target.checked;persistFiffySettings();applyFiffySettings()});
+$("chooseBackgroundBtn").addEventListener("click",()=>$("backgroundInput").click());
+$("backgroundInput").addEventListener("change",async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){notify("Pilih file gambar yang valid.");e.target.value="";return}try{const bitmap=await createImageBitmap(file);const max=1800,scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=canvas.getContext("2d");ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();const data=canvas.toDataURL("image/jpeg",.78);if(data.length>2_800_000)throw new Error("too-large");fiffySettings.wallpaper=data;persistFiffySettings();applyFiffySettings();notify("Background berhasil diterapkan.")}catch(err){notify("Gambar terlalu besar atau tidak dapat diproses. Coba gambar lain.")}e.target.value=""});
+$("removeBackgroundBtn").addEventListener("click",()=>{fiffySettings.wallpaper="";persistFiffySettings();applyFiffySettings();notify("Background kembali ke default.")});
+readFiffySettings();applyFiffySettings();
+// Beat envelope reads the existing equalizer analyser; no second audio graph is created.
+let fiffyPreviousBass=0,fiffyBeatStrength=0;
+const fiffyOriginalEqDraw=drawHeroEqualizer;
+drawHeroEqualizer=function(){
+  if(eqAnalyser&&eqData&&fiffySettings.quality==="extreme"&&fiffySettings.beatReactive){
+    const nyquist=(eqContext?.sampleRate||44100)/2;let sum=0,n=0;
+    for(let hz=35;hz<=155;hz+=10){const idx=Math.min(eqData.length-1,Math.max(0,Math.round(hz/nyquist*eqData.length)));sum+=eqData[idx]||0;n++}
+    const bass=sum/Math.max(1,n);const rise=bass-fiffyPreviousBass;fiffyPreviousBass=bass;
+    if(bass>82&&rise>5)fiffyBeatStrength=Math.min(1,fiffyBeatStrength+.42);
+    fiffyBeatStrength*=.86;
+    if(fiffyBeatStrength>.12){document.body.classList.add("beat-pulse");document.body.style.setProperty("--beat-strength",(.08+fiffyBeatStrength*.2).toFixed(3))}else{document.body.classList.remove("beat-pulse");document.body.style.removeProperty("--beat-strength")}
+  }else{fiffyPreviousBass=0;fiffyBeatStrength=0;document.body.classList.remove("beat-pulse");document.body.style.removeProperty("--beat-strength")}
+  fiffyOriginalEqDraw();
+};
+
+render();
+syncHeroEqualizer();
+</script>
+</body>
+</html>

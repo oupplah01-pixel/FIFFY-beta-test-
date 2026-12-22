@@ -3824,5 +3824,57 @@ body.quality-extreme.beat-glass-on[data-beat-intensity="high"] .fiffy-beat-hit {
 
 </style>
 
+
+<style id="fiffy-mobile-sidebar-correction">
+/* Correct the original sidebar's forced vertical navigation on phone screens. */
+@media (max-width: 700px) {
+  .app > .sidebar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 10px 12px !important;
+    position: relative !important;
+    top: auto !important;
+    overflow: visible !important;
+  }
+  .app > .sidebar > .brand {
+    display: flex !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    margin: 0 !important;
+    padding: 0 2px 5px !important;
+  }
+  .app > .sidebar > .nav-label,
+  .app > .sidebar > .side-spacer,
+  .app > .sidebar > .creator,
+  .app > .sidebar > #categoryNav { display: none !important; }
+  .app > .sidebar > nav {
+    display: contents !important;
+    flex-direction: row !important;
+  }
+  .app > .sidebar > nav > .nav {
+    display: inline-flex !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 9px !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  .app > .sidebar > nav > .nav > span { display: none !important; }
+}
+</style>
 </body>
 </html>
